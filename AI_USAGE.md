@@ -1,12 +1,14 @@
 # AI Usage Documentation
 
 ## 1. AI Tools Used
+
 - ChatGPT
 - OpenCode
 
 ## 2. Prompts Used
 
 ### Prompt 1: Project Setup & Dashboard UI
+
 I am building a project named **StockFlow – Smart Inventory & Order Management System** for a Full-Stack Developer Intern Technical Assessment.
 
 ## 1. Technology Restrictions
@@ -114,7 +116,10 @@ After completing the task:
 
 **Important:** Complete only the project setup and initial dashboard UI. Do not start implementing the next development stages.
 
-## Prompt-2
+---
+
+### Prompt 2: Logo Redesign & Products Management
+
 Continue developing my existing StockFlow project.
 
 I want to complete two tasks in this stage:
@@ -201,7 +206,10 @@ After finishing:
 
 Complete only these two tasks in this stage.
 
-## prompt-3
+---
+
+### Prompt 3: Inventory Management
+
 Continue my existing StockFlow project. Implement the Inventory Management page.
 
 Requirements:
@@ -228,7 +236,10 @@ Important:
 
 After completion, list modified files and explain how to test all Inventory features. Do not claim unfinished features are complete.
 
-## Prompt-4
+---
+
+### Prompt 4: Orders Management
+
 Continue developing my existing StockFlow project.
 
 Implement the complete Orders Management page.
@@ -301,8 +312,9 @@ Each order should contain:
 
 List modified files, explain order-stock integration, and provide testing instructions. Report unfinished functionality honestly.
 
-## Prompt-5
+---
 
+### Prompt 5: Dashboard Real LocalStorage Data
 
 Implement real LocalStorage data in the existing StockFlow Dashboard.
 
@@ -323,21 +335,147 @@ Important:
 - Test dashboard calculations and existing modules.
 - Report modified files and test results.
 
---------------------------------------------------------------------------------------------------------
-## 3. AI Correction Log
+**Note:** This is the original prompt used during dashboard implementation. The completed-orders-only revenue instruction was later identified as incorrect for the intended dashboard calculation and corrected. The correction is documented below.
+
+---
+
+## 3. Examples of AI-Generated Code Used
+
+AI-generated code was used and integrated into the following project features:
+
+### 3.1 SPA Navigation
+**Files:** `index.html`, `js/app.js`
+
+- JavaScript navigation logic for switching between Dashboard, Products, Inventory, Orders, and Activity.
+- URL hash updates and handling browser Back/Forward navigation.
+- Active navigation item updates.
+
+### 3.2 Product Management
+**Files:** `js/products.js`, `js/storage.js`
+
+- Product creation, editing, and deletion logic.
+- Product search, category filtering, and sorting.
+- Form validation and duplicate SKU checking.
+- LocalStorage-based product persistence.
+
+### 3.3 Inventory Management
+**Files:** `js/inventory.js`, `js/storage.js`
+
+- Stock increase and decrease operations.
+- Negative stock prevention.
+- Low-stock and out-of-stock detection.
+- Inventory adjustment history and LocalStorage persistence.
+
+### 3.4 Order Management
+**Files:** `js/orders.js`, `js/storage.js`
+
+- Order creation with multiple products.
+- Automatic stock deduction and total calculation.
+- Insufficient-stock validation.
+- Order cancellation and stock restoration.
+- Prevention of repeated stock restoration.
+
+### 3.5 Dashboard Statistics
+**Files:** `js/dashboard.js`, `index.html`
+
+- Dynamic statistics from LocalStorage.
+- Recent orders and top-selling products.
+- Revenue calculation using valid non-cancelled orders.
+- Dashboard updates when stored application data changes.
+- Empty-state handling.
+
+**Note:** The descriptions above identify the AI-generated code areas and functionality used in the project. They are feature summaries, not copied source-code excerpts.
+
+---
+
+## 4. Modifications and Refinements to AI-Generated Code
+
+I used ChatGPT to plan and review the implementation and OpenCode to inspect, generate, and modify project code based on my prompts.
+
+I reviewed the implementation and requested corrections or refinements through OpenCode when necessary.
+
+Examples include:
+
+1. **Dashboard revenue calculation:** I identified that counting only completed orders did not match the intended revenue calculation. I asked OpenCode to correct the calculation.
+2. **Dashboard UI:** I requested updates to the revenue label and description so they matched the corrected calculation.
+3. **Module integration:** I tested Products, Inventory, Orders, and Activity together and requested corrections where integration or expected behavior needed improvement.
+4. **Responsive layout:** I requested responsive behavior and checked the interface at different viewport sizes.
+
+I did not claim that I manually rewrote all AI-generated code. I used AI tools to make the requested code changes, then reviewed and tested the results.
+
+---
+
+## 5. Testing of AI-Generated Code
+
+I used both automated testing and manual browser testing.
+
+### 5.1 Automated Testing
+
+The reported automated test results after the final dashboard revenue correction were:
+
+| Module | Test Results |
+|---|---:|
+| Dashboard | 98/98 passed |
+| Products and Inventory | 63/63 passed |
+| Orders | 84/84 passed |
+| Order stock validation | 7/7 passed |
+| Activity Log | 77/77 passed |
+| **Total** | **329/329 passed** |
+
+No uncaught browser console errors were reported during the final automated checks.
+
+### 5.2 Manual Testing
+
+I manually checked the following features in the browser:
+
+- **Products:** Adding, editing, deleting, searching, filtering, sorting, and data persistence after refresh.
+- **Inventory:** Increasing and decreasing stock, updating thresholds, checking stock statuses, and adjustment history.
+- **Orders:** Creating orders, checking automatic stock deduction, preventing insufficient-stock orders, changing status, cancelling orders, and checking stock restoration.
+- **Activity:** Checking activity entries, descriptions, timestamps, searching, and filtering.
+- **Dashboard:** Checking statistics, recent orders, top-selling products, revenue, and empty states.
+
+### 5.3 Responsive Testing
+
+The project was checked at these viewport widths:
+
+- Desktop: 1440px
+- Laptop: 1024px
+- Tablet: 768px
+- Mobile: 390px
+
+---
+
+## 6. AI Correction Log
 
 ### Dashboard Revenue Calculation
 
-**Incorrect previous AI suggestion:** Calculate dashboard revenue from completed orders only.
+**Incorrect initial instruction:** Calculate dashboard revenue from valid completed orders only.
 
-**Why it was incorrect:** Pending, Processing, and Shipped orders are still valid, non-cancelled orders and should contribute to the dashboard revenue total. Counting only Completed orders understated revenue and ignored active orders.
+**Why it was incorrect:** Pending, Processing, and Shipped orders are also valid, non-cancelled orders. Counting only Completed orders understated the dashboard revenue and ignored active orders.
 
-**Correction applied:**
+**Correction requested and applied through OpenCode:**
+
 - Include valid Pending, Processing, Shipped, and Completed orders in total revenue.
-- Exclude Cancelled orders only.
-- Calculate revenue by summing each valid order's stored item line totals instead of relying on the order-level total alone.
-- Updated the revenue badge and description so the UI no longer says revenue is completed-only.
-- Kept recent orders and top-selling product calculations unchanged.
+- Exclude Cancelled orders.
+- Calculate revenue by summing each valid order's stored item line totals instead of relying only on the order-level total.
+- Update the revenue badge and description so the UI no longer says revenue is completed-only.
+- Keep recent orders and top-selling product calculations unchanged.
 
-**Verification:** Tested all five order statuses. Pending, Processing, Shipped, and Completed were included, while Cancelled was excluded. Existing Orders, Inventory, Products, Activity, and responsive Dashboard checks were rerun.
--------------------------------------------------------------------------------------------------------
+**Verification:**
+
+- Tested all five order statuses.
+- Pending, Processing, Shipped, and Completed were included.
+- Cancelled was excluded.
+- Dashboard, Orders, Products, Inventory, and Activity automated checks were rerun.
+- Final reported automated test results: 329/329 passed.
+- Responsive Dashboard checks were also rerun.
+
+---
+
+## 7. Conclusion
+
+AI tools helped me plan, implement, review, and refine the StockFlow project.
+
+I reviewed the generated implementation, tested the main application features, identified an incorrect revenue calculation instruction, and requested its correction.
+
+I understand that AI-generated code must be reviewed and tested before being used in a project. I used the project requirements and testing results to verify the implementation rather than relying only on AI-generated output.
