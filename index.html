@@ -215,7 +215,7 @@
       </div>
 
       <div class="topbar__actions">
-        <span class="preview-pill" title="Sample data is shown for this UI preview">UI preview</span>
+        <span class="preview-pill" title="Dashboard reflects data saved in this browser">Live data</span>
         <span class="date-chip">
           <svg class="icon" aria-hidden="true"><use href="#icon-calendar"></use></svg>
           <span data-current-date>Today</span>
@@ -231,7 +231,7 @@
               <span class="live-dot" aria-hidden="true"></span>
               Store overview
             </span>
-            <h2 id="welcome-title">Welcome back, Alex <span aria-hidden="true">&#128075;</span></h2>
+            <h2 id="welcome-title">Welcome back <span aria-hidden="true">&#128075;</span></h2>
             <p>Here is your inventory at a glance. Track stock, follow orders, and keep every product moving &mdash; without switching tools.</p>
             <div class="welcome-banner__actions">
               <a class="button button--light" href="#inventory">
@@ -244,31 +244,27 @@
 
           <div class="welcome-banner__visual" aria-hidden="true">
             <div class="health-card">
-              <div class="health-ring"><span>92%</span></div>
+              <div class="health-ring" id="dashboardHealthRing"><span id="dashboardHealthValue">0%</span></div>
               <div class="health-card__copy">
                 <small>Inventory health</small>
-                <strong>Looking good</strong>
-                <span>92% of stock is healthy</span>
+                <strong id="dashboardHealthLabel">No inventory yet</strong>
+                <span id="dashboardHealthCopy">Add products to start tracking stock.</span>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Temporary preview values. These will be replaced with LocalStorage-driven data in a later stage. -->
         <section class="stats-grid" aria-label="Store statistics">
           <article class="stat-card">
             <div class="stat-card__top">
               <span class="stat-icon stat-icon--violet" aria-hidden="true">
                 <svg class="icon"><use href="#icon-products"></use></svg>
               </span>
-              <span class="trend">
-                <svg class="icon" aria-hidden="true"><use href="#icon-trend-up"></use></svg>
-                8.2%
-              </span>
+              <span class="trend trend--neutral" id="dashboardProductsBadge">0 categories</span>
             </div>
             <p class="stat-card__label">Total Products</p>
-            <p class="stat-card__value" data-stat="total-products">1,284</p>
-            <p class="stat-card__meta">Across <strong>18 categories</strong></p>
+            <p class="stat-card__value" data-stat="total-products">0</p>
+            <p class="stat-card__meta" id="dashboardProductsMeta">Add products to get started</p>
           </article>
 
           <article class="stat-card">
@@ -276,14 +272,11 @@
               <span class="stat-icon stat-icon--cyan" aria-hidden="true">
                 <svg class="icon"><use href="#icon-cart"></use></svg>
               </span>
-              <span class="trend">
-                <svg class="icon" aria-hidden="true"><use href="#icon-trend-up"></use></svg>
-                12.5%
-              </span>
+              <span class="trend trend--neutral" id="dashboardOrdersBadge">0 pending</span>
             </div>
             <p class="stat-card__label">Total Orders</p>
-            <p class="stat-card__value" data-stat="total-orders">3,642</p>
-            <p class="stat-card__meta"><strong>128 orders</strong> placed this week</p>
+            <p class="stat-card__value" data-stat="total-orders">0</p>
+            <p class="stat-card__meta" id="dashboardOrdersMeta">No orders placed yet</p>
           </article>
 
           <article class="stat-card">
@@ -291,14 +284,11 @@
               <span class="stat-icon stat-icon--green" aria-hidden="true">
                 <svg class="icon"><use href="#icon-dollar"></use></svg>
               </span>
-              <span class="trend">
-                <svg class="icon" aria-hidden="true"><use href="#icon-trend-up"></use></svg>
-                18.4%
-              </span>
+              <span class="trend trend--neutral" id="dashboardRevenueBadge">0 included</span>
             </div>
             <p class="stat-card__label">Total Revenue</p>
-            <p class="stat-card__value" data-stat="total-revenue">$84,920</p>
-            <p class="stat-card__meta">Month to date</p>
+            <p class="stat-card__value" data-stat="total-revenue">$0.00</p>
+            <p class="stat-card__meta" id="dashboardRevenueMeta">Excludes cancelled orders</p>
           </article>
 
           <article class="stat-card">
@@ -306,11 +296,11 @@
               <span class="stat-icon stat-icon--amber" aria-hidden="true">
                 <svg class="icon"><use href="#icon-alert"></use></svg>
               </span>
-              <span class="trend trend--warning">5 critical</span>
+              <span class="trend trend--warning" id="dashboardLowStockBadge">0 out of stock</span>
             </div>
             <p class="stat-card__label">Low-stock Products</p>
-            <p class="stat-card__value" data-stat="low-stock-products">23</p>
-            <p class="stat-card__meta">Below the reorder threshold</p>
+            <p class="stat-card__value" data-stat="low-stock-products">0</p>
+            <p class="stat-card__meta" id="dashboardLowStockMeta">No products to monitor</p>
           </article>
         </section>
 
@@ -327,7 +317,7 @@
               </a>
             </div>
 
-            <div class="table-wrap">
+            <div class="table-wrap" id="dashboardRecentOrdersWrap" hidden>
               <table class="orders-table">
                 <caption class="sr-only">Most recent orders</caption>
                 <thead>
@@ -340,74 +330,16 @@
                     <th scope="col">Status</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <td class="order-id">#SF-1042</td>
-                    <td>
-                      <span class="customer">
-                        <span class="customer-avatar avatar--indigo" aria-hidden="true">AR</span>
-                        Ayesha Rahman
-                      </span>
-                    </td>
-                    <td class="col-product">Wireless Headphones</td>
-                    <td class="col-date">Dec 04, 2026</td>
-                    <td class="order-amount">$249.00</td>
-                    <td><span class="status status--delivered">Delivered</span></td>
-                  </tr>
-                  <tr>
-                    <td class="order-id">#SF-1041</td>
-                    <td>
-                      <span class="customer">
-                        <span class="customer-avatar avatar--cyan" aria-hidden="true">DK</span>
-                        Daniel Kim
-                      </span>
-                    </td>
-                    <td class="col-product">Smart Watch Pro</td>
-                    <td class="col-date">Dec 04, 2026</td>
-                    <td class="order-amount">$189.00</td>
-                    <td><span class="status status--shipped">Shipped</span></td>
-                  </tr>
-                  <tr>
-                    <td class="order-id">#SF-1040</td>
-                    <td>
-                      <span class="customer">
-                        <span class="customer-avatar avatar--amber" aria-hidden="true">ML</span>
-                        Maria Lopez
-                      </span>
-                    </td>
-                    <td class="col-product">Ergonomic Keyboard</td>
-                    <td class="col-date">Dec 03, 2026</td>
-                    <td class="order-amount">$129.00</td>
-                    <td><span class="status status--pending">Pending</span></td>
-                  </tr>
-                  <tr>
-                    <td class="order-id">#SF-1039</td>
-                    <td>
-                      <span class="customer">
-                        <span class="customer-avatar avatar--green" aria-hidden="true">JC</span>
-                        James Carter
-                      </span>
-                    </td>
-                    <td class="col-product">USB-C Hub</td>
-                    <td class="col-date">Dec 03, 2026</td>
-                    <td class="order-amount">$79.00</td>
-                    <td><span class="status status--delivered">Delivered</span></td>
-                  </tr>
-                  <tr>
-                    <td class="order-id">#SF-1038</td>
-                    <td>
-                      <span class="customer">
-                        <span class="customer-avatar avatar--rose" aria-hidden="true">NH</span>
-                        Nadia Hasan
-                      </span>
-                    </td>
-                    <td class="col-product">Noise-Cancel Earbuds</td>
-                    <td class="col-date">Dec 02, 2026</td>
-                    <td class="order-amount">$149.00</td>
-                    <td><span class="status status--cancelled">Cancelled</span></td>
-                  </tr>
-                </tbody>
+                <tbody id="dashboardRecentOrdersBody"></tbody>
               </table>
+            </div>
+
+            <div class="dashboard-empty" id="dashboardRecentOrdersEmpty" hidden>
+              <span class="dashboard-empty__icon" aria-hidden="true">
+                <svg class="icon"><use href="#icon-cart"></use></svg>
+              </span>
+              <h3>No orders yet</h3>
+              <p>Recent orders will appear here once you create your first order.</p>
             </div>
           </section>
 
@@ -415,79 +347,19 @@
             <div class="panel__header">
               <div>
                 <h2 class="panel__title" id="top-products-title">Top-selling Products</h2>
-                <p class="panel__subtitle">By units sold this month</p>
+                <p class="panel__subtitle">By units sold in completed orders</p>
               </div>
-              <span class="panel__tag">Top 4</span>
+              <span class="panel__tag" id="dashboardTopProductsTag" hidden>Top 4</span>
             </div>
 
-            <div class="product-list">
-              <article class="product-item">
-                <span class="product-thumb product-thumb--violet" aria-hidden="true">WH</span>
-                <div class="product-info">
-                  <div class="product-info__row">
-                    <span class="product-name">Wireless Headphones</span>
-                    <strong class="product-revenue">$48.6k</strong>
-                  </div>
-                  <div class="product-info__meta">
-                    <span>324 sold &middot; Electronics</span>
-                    <span>88%</span>
-                  </div>
-                  <div class="progress" role="img" aria-label="88 percent of top-seller target">
-                    <span style="width: 88%"></span>
-                  </div>
-                </div>
-              </article>
+            <div class="product-list" id="dashboardTopProductsList" hidden></div>
 
-              <article class="product-item">
-                <span class="product-thumb product-thumb--cyan" aria-hidden="true">SW</span>
-                <div class="product-info">
-                  <div class="product-info__row">
-                    <span class="product-name">Smart Watch Pro</span>
-                    <strong class="product-revenue">$41.4k</strong>
-                  </div>
-                  <div class="product-info__meta">
-                    <span>276 sold &middot; Wearables</span>
-                    <span>75%</span>
-                  </div>
-                  <div class="progress" role="img" aria-label="75 percent of top-seller target">
-                    <span style="width: 75%"></span>
-                  </div>
-                </div>
-              </article>
-
-              <article class="product-item">
-                <span class="product-thumb product-thumb--amber" aria-hidden="true">EK</span>
-                <div class="product-info">
-                  <div class="product-info__row">
-                    <span class="product-name">Ergonomic Keyboard</span>
-                    <strong class="product-revenue">$21.4k</strong>
-                  </div>
-                  <div class="product-info__meta">
-                    <span>214 sold &middot; Accessories</span>
-                    <span>58%</span>
-                  </div>
-                  <div class="progress" role="img" aria-label="58 percent of top-seller target">
-                    <span style="width: 58%"></span>
-                  </div>
-                </div>
-              </article>
-
-              <article class="product-item">
-                <span class="product-thumb product-thumb--green" aria-hidden="true">UC</span>
-                <div class="product-info">
-                  <div class="product-info__row">
-                    <span class="product-name">USB-C Hub</span>
-                    <strong class="product-revenue">$14.2k</strong>
-                  </div>
-                  <div class="product-info__meta">
-                    <span>189 sold &middot; Accessories</span>
-                    <span>51%</span>
-                  </div>
-                  <div class="progress" role="img" aria-label="51 percent of top-seller target">
-                    <span style="width: 51%"></span>
-                  </div>
-                </div>
-              </article>
+            <div class="dashboard-empty" id="dashboardTopProductsEmpty" hidden>
+              <span class="dashboard-empty__icon dashboard-empty__icon--amber" aria-hidden="true">
+                <svg class="icon"><use href="#icon-trend-up"></use></svg>
+              </span>
+              <h3>No sales yet</h3>
+              <p>Top sellers will appear here after orders are marked as completed.</p>
             </div>
           </section>
         </div>
@@ -495,8 +367,8 @@
         <footer class="dashboard-footer">
           <span>&copy; <span data-current-year>2026</span> StockFlow. Built for smarter inventory.</span>
           <span class="dashboard-footer__note">
-            <span class="live-dot live-dot--muted" aria-hidden="true"></span>
-            Layout preview with sample data
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="dashboardDataStatus">Live LocalStorage data</span>
           </span>
         </footer>
       </section>
@@ -1283,6 +1155,7 @@
   <script src="js/products.js" defer></script>
   <script src="js/inventory.js" defer></script>
   <script src="js/orders.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

@@ -301,3 +301,43 @@ Each order should contain:
 
 List modified files, explain order-stock integration, and provide testing instructions. Report unfinished functionality honestly.
 
+## Prompt-5
+
+
+Implement real LocalStorage data in the existing StockFlow Dashboard.
+
+Requirements:
+- Replace all sample/static dashboard data with real data.
+- Show total products, total orders, total revenue, and low-stock products.
+- Display recent orders and top-selling products using existing stored data.
+- Calculate revenue from valid completed orders only.
+- Update dashboard automatically when Products, Inventory, or Orders change.
+- Show proper empty states when no data exists.
+- Keep the existing UI design and make it responsive on desktop, tablet, and mobile.
+
+Important:
+- Use the existing storage.js and project structure.
+- Do not change existing business logic.
+- Do not add libraries or unnecessary features.
+- Do not modify unrelated files.
+- Test dashboard calculations and existing modules.
+- Report modified files and test results.
+
+--------------------------------------------------------------------------------------------------------
+## 3. AI Correction Log
+
+### Dashboard Revenue Calculation
+
+**Incorrect previous AI suggestion:** Calculate dashboard revenue from completed orders only.
+
+**Why it was incorrect:** Pending, Processing, and Shipped orders are still valid, non-cancelled orders and should contribute to the dashboard revenue total. Counting only Completed orders understated revenue and ignored active orders.
+
+**Correction applied:**
+- Include valid Pending, Processing, Shipped, and Completed orders in total revenue.
+- Exclude Cancelled orders only.
+- Calculate revenue by summing each valid order's stored item line totals instead of relying on the order-level total alone.
+- Updated the revenue badge and description so the UI no longer says revenue is completed-only.
+- Kept recent orders and top-selling product calculations unchanged.
+
+**Verification:** Tested all five order statuses. Pending, Processing, Shipped, and Completed were included, while Cancelled was excluded. Existing Orders, Inventory, Products, Activity, and responsive Dashboard checks were rerun.
+-------------------------------------------------------------------------------------------------------

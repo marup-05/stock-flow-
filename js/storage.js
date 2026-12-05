@@ -12,6 +12,7 @@
   const ACTIVITIES_KEY = "stockflow.activities";
   const PRODUCTS_CHANGED_EVENT = "stockflow:products-changed";
   const STOCK_HISTORY_CHANGED_EVENT = "stockflow:stock-history-changed";
+  const ORDERS_CHANGED_EVENT = "stockflow:orders-changed";
   const ACTIVITIES_CHANGED_EVENT = "stockflow:activities-changed";
 
   function readValue(key, fallback) {
@@ -61,6 +62,7 @@
   function saveOrders(orders) {
     try {
       window.localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
+      window.dispatchEvent(new CustomEvent(ORDERS_CHANGED_EVENT));
       return true;
     } catch (error) {
       return false;
@@ -101,6 +103,7 @@
     ACTIVITIES_KEY,
     PRODUCTS_CHANGED_EVENT,
     STOCK_HISTORY_CHANGED_EVENT,
+    ORDERS_CHANGED_EVENT,
     ACTIVITIES_CHANGED_EVENT,
     getProducts,
     saveProducts,
