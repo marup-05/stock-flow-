@@ -6,24 +6,24 @@
 
 (() => {
   "use strict";
-
+                
   const storage = window.StockFlowStorage;
   const activityPage = document.getElementById("activity");
 
   if (!storage || !activityPage) {
     return;
-  }
+  }                  
 
   const elements = {
-    toolbar: document.getElementById("activityToolbar"),
+    toolbar: document.getElementById("activityToolbar"),         
     list: document.getElementById("activityList"),
     search: document.getElementById("activitySearch"),
     typeFilter: document.getElementById("activityTypeFilter"),
-    clearFilters: document.getElementById("activityClearFilters"),
+    clearFilters: document.getElementById("activityClearFilters"),            
     empty: document.getElementById("activityEmpty"),
     emptyTitle: document.getElementById("activityEmptyTitle"),
     emptyText: document.getElementById("activityEmptyText"),
-    emptyClear: document.getElementById("activityEmptyClear"),
+    emptyClear: document.getElementById("activityEmptyClear"),            
     countLabel: document.getElementById("activityCountLabel"),
     storageStatus: document.getElementById("activityStorageStatus"),
     storageStatusText: document.getElementById("activityStorageStatusText"),
