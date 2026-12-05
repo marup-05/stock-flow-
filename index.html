@@ -6,7 +6,7 @@
   <meta name="description" content="StockFlow - a smart inventory and order management dashboard." />
   <meta name="theme-color" content="#080b12" />
   <title>Dashboard &middot; StockFlow</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237c6dff'/%3E%3Cstop offset='1' stop-color='%2322b8d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M16 7.5 24 12v8l-8 4.5L8 20v-8l8-4.5Z' fill='none' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='m8.4 12.2 7.6 4.2 7.6-4.2M16 16.4V24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%237c6dff'/%3E%3Cstop offset='1' stop-color='%2317b6d1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M26.3 12.25A11 11 0 1 1 18.85 5.38' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M18.35 2.9 22.25 6.05 18.3 8.65Z' fill='white'/%3E%3Cg fill='white'%3E%3Crect x='10.8' y='17.3' width='2.9' height='6.3' rx='1.45'/%3E%3Crect x='15.15' y='14.1' width='2.9' height='9.5' rx='1.45'/%3E%3Crect x='19.5' y='10.9' width='2.9' height='12.7' rx='1.45'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -78,6 +78,47 @@
       <path d="m12 3 1.8 4.9 4.9 1.8-4.9 1.8L12 16.4l-1.8-4.9-4.9-1.8 4.9-1.8L12 3Z" />
       <path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z" />
     </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14" />
+      <path d="M5 12h14" />
+    </symbol>
+    <symbol id="icon-minus" viewBox="0 0 24 24">
+      <path d="M5 12h14" />
+    </symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24">
+      <path d="M12 20h9" />
+      <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z" />
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M3 6h18" />
+      <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2" />
+      <path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+      <path d="M10 11v6" />
+      <path d="M14 11v6" />
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6" />
+    </symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12 2.5 2.5L16 9" />
+    </symbol>
+    <symbol id="icon-tag" viewBox="0 0 24 24">
+      <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" />
+      <circle cx="8" cy="8" r="1.2" />
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="2.6" />
+    </symbol>
+    <symbol id="icon-ban" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="m5.6 5.6 12.8 12.8" />
+    </symbol>
   </svg>
 
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -86,7 +127,15 @@
     <div class="sidebar__top">
       <a class="brand" href="#dashboard" aria-label="StockFlow dashboard">
         <span class="brand__mark" aria-hidden="true">
-          <svg class="icon"><use href="#icon-products"></use></svg>
+          <svg class="brand__logo" viewBox="0 0 32 32" focusable="false">
+            <path class="brand__logo-ring" d="M26.3 12.25A11 11 0 1 1 18.85 5.38" />
+            <path class="brand__logo-arrow" d="M18.35 2.9 22.25 6.05 18.3 8.65Z" />
+            <g class="brand__logo-bars">
+              <rect x="10.8" y="17.3" width="2.9" height="6.3" rx="1.45" />
+              <rect x="15.15" y="14.1" width="2.9" height="9.5" rx="1.45" />
+              <rect x="19.5" y="10.9" width="2.9" height="12.7" rx="1.45" />
+            </g>
+          </svg>
         </span>
         <span class="brand__text">
           <span class="brand__name">StockFlow</span>
@@ -452,53 +501,788 @@
         </footer>
       </section>
 
-      <section class="page" id="products" data-page="products" hidden>
-        <div class="placeholder">
-          <span class="placeholder__icon" aria-hidden="true">
-            <svg class="icon"><use href="#icon-products"></use></svg>
-          </span>
-          <span class="placeholder__badge">Next stage</span>
-          <h2>Product management is on the way</h2>
-          <p>This section will let you add, edit, search, and organize products. The product catalog and its business logic will be implemented in a later development stage.</p>
-        </div>
+      <section class="page products-page" id="products" data-page="products" hidden>
+        <section class="catalog-metrics" aria-label="Product catalog summary">
+          <article class="catalog-metric">
+            <span class="catalog-metric__icon catalog-metric__icon--violet" aria-hidden="true">
+              <svg class="icon"><use href="#icon-products"></use></svg>
+            </span>
+            <div class="catalog-metric__body">
+              <span class="catalog-metric__label">Total products</span>
+              <strong class="catalog-metric__value" id="metricTotalProducts" data-metric="total-products">0</strong>
+            </div>
+          </article>
+
+          <article class="catalog-metric">
+            <span class="catalog-metric__icon catalog-metric__icon--cyan" aria-hidden="true">
+              <svg class="icon"><use href="#icon-tag"></use></svg>
+            </span>
+            <div class="catalog-metric__body">
+              <span class="catalog-metric__label">Categories</span>
+              <strong class="catalog-metric__value" id="metricCategories" data-metric="categories">0</strong>
+            </div>
+          </article>
+
+          <article class="catalog-metric">
+            <span class="catalog-metric__icon catalog-metric__icon--amber" aria-hidden="true">
+              <svg class="icon"><use href="#icon-alert"></use></svg>
+            </span>
+            <div class="catalog-metric__body">
+              <span class="catalog-metric__label">Low stock</span>
+              <strong class="catalog-metric__value" id="metricLowStock" data-metric="low-stock">0</strong>
+            </div>
+          </article>
+
+          <article class="catalog-metric">
+            <span class="catalog-metric__icon catalog-metric__icon--green" aria-hidden="true">
+              <svg class="icon"><use href="#icon-dollar"></use></svg>
+            </span>
+            <div class="catalog-metric__body">
+              <span class="catalog-metric__label">Inventory value</span>
+              <strong class="catalog-metric__value" id="metricInventoryValue" data-metric="inventory-value">$0</strong>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel catalog-panel" aria-labelledby="catalog-title">
+          <div class="catalog-panel__header">
+            <div class="catalog-panel__heading">
+              <span class="catalog-panel__eyebrow">Catalog management</span>
+              <h2 class="catalog-panel__title" id="catalog-title">Product catalog</h2>
+              <p class="catalog-panel__subtitle">Add, edit, and organize the products in your inventory.</p>
+            </div>
+            <button class="button button--primary" type="button" data-open-product-dialog>
+              <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              Add Product
+            </button>
+          </div>
+
+          <div class="catalog-toolbar" id="catalogToolbar" hidden>
+            <label class="search-field" for="productSearch">
+              <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+              <span class="sr-only">Search products by name or SKU</span>
+              <input type="search" id="productSearch" name="productSearch" placeholder="Search by name or SKU..." autocomplete="off" />
+            </label>
+
+            <div class="catalog-toolbar__filters">
+              <div class="select-wrap">
+                <select id="categoryFilter" aria-label="Filter products by category">
+                  <option value="">All categories</option>
+                </select>
+                <svg class="icon select-wrap__chevron" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+              </div>
+
+              <div class="select-wrap">
+                <select id="sortProducts" aria-label="Sort products">
+                  <option value="name-asc">Name: A to Z</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="stock-asc">Stock: Low to High</option>
+                  <option value="stock-desc">Stock: High to Low</option>
+                </select>
+                <svg class="icon select-wrap__chevron" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+              </div>
+
+              <button class="button button--ghost button--compact" type="button" id="clearFiltersButton" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <div class="catalog-results">
+            <div class="products-table-wrap" id="productsTableWrap" hidden>
+              <table class="products-table" id="productsTable">
+                <caption class="sr-only">Products in your catalog</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Category</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Stock</th>
+                    <th scope="col">Low-stock at</th>
+                    <th scope="col"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="productsTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="catalog-empty" id="catalogEmpty">
+              <span class="catalog-empty__icon" aria-hidden="true">
+                <svg class="icon"><use href="#icon-products"></use></svg>
+              </span>
+              <h3 id="catalogEmptyTitle">No products yet</h3>
+              <p id="catalogEmptyText">Add your first product to start building your catalog and tracking stock thresholds.</p>
+              <div class="catalog-empty__actions">
+                <button class="button button--primary" type="button" id="emptyAddButton" data-open-product-dialog>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                  Add your first product
+                </button>
+                <button class="button button--ghost" type="button" id="emptyClearButton" hidden>Clear filters</button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="catalog-footer">
+            <p id="productCountLabel" aria-live="polite">0 products</p>
+            <p class="catalog-footer__storage" id="storageStatus">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="storageStatusText">Saved locally in your browser</span>
+            </p>
+          </footer>
+        </section>
       </section>
 
-      <section class="page" id="inventory" data-page="inventory" hidden>
-        <div class="placeholder">
-          <span class="placeholder__icon" aria-hidden="true">
-            <svg class="icon"><use href="#icon-inventory"></use></svg>
-          </span>
-          <span class="placeholder__badge">Next stage</span>
-          <h2>Inventory tracking is coming next</h2>
-          <p>Stock levels, adjustments, and low-stock alerts will live here. For now, this section is a placeholder while the next stage is being built.</p>
-        </div>
+      <section class="page inventory-page" id="inventory" data-page="inventory" hidden>
+        <section class="catalog-metrics" aria-label="Inventory summary">
+          <article class="catalog-metric">
+            <span class="catalog-metric__icon catalog-metric__icon--violet" aria-hidden="true">
+              <svg class="icon"><use href="#icon-products"></use></svg>
+            </span>
+            <div class="catalog-metric__body">
+              <span class="catalog-metric__label">Total products</span>
+              <strong class="catalog-metric__value" id="inventoryMetricTotalProducts" data-inventory-metric="total-products">0</strong>
+            </div>
+          </article>
+
+          <article class="catalog-metric">
+            <span class="catalog-metric__icon catalog-metric__icon--cyan" aria-hidden="true">
+              <svg class="icon"><use href="#icon-inventory"></use></svg>
+            </span>
+            <div class="catalog-metric__body">
+              <span class="catalog-metric__label">Total units</span>
+              <strong class="catalog-metric__value" id="inventoryMetricTotalUnits" data-inventory-metric="total-units">0</strong>
+            </div>
+          </article>
+
+          <article class="catalog-metric">
+            <span class="catalog-metric__icon catalog-metric__icon--amber" aria-hidden="true">
+              <svg class="icon"><use href="#icon-alert"></use></svg>
+            </span>
+            <div class="catalog-metric__body">
+              <span class="catalog-metric__label">Low stock</span>
+              <strong class="catalog-metric__value" id="inventoryMetricLowStock" data-inventory-metric="low-stock">0</strong>
+            </div>
+          </article>
+
+          <article class="catalog-metric">
+            <span class="catalog-metric__icon catalog-metric__icon--rose" aria-hidden="true">
+              <svg class="icon"><use href="#icon-close"></use></svg>
+            </span>
+            <div class="catalog-metric__body">
+              <span class="catalog-metric__label">Out of stock</span>
+              <strong class="catalog-metric__value" id="inventoryMetricOutOfStock" data-inventory-metric="out-of-stock">0</strong>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel catalog-panel" aria-labelledby="inventory-title">
+          <div class="catalog-panel__header">
+            <div class="catalog-panel__heading">
+              <span class="catalog-panel__eyebrow">Stock management</span>
+              <h2 class="catalog-panel__title" id="inventory-title">Inventory levels</h2>
+              <p class="catalog-panel__subtitle">Adjust stock, tune low-stock thresholds, and spot items that need attention.</p>
+            </div>
+            <a class="button button--ghost" href="#products">
+              <svg class="icon" aria-hidden="true"><use href="#icon-products"></use></svg>
+              Manage products
+            </a>
+          </div>
+
+          <div class="catalog-toolbar" id="inventoryToolbar" hidden>
+            <label class="search-field" for="inventorySearch">
+              <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+              <span class="sr-only">Search inventory by product name or SKU</span>
+              <input type="search" id="inventorySearch" name="inventorySearch" placeholder="Search by name or SKU..." autocomplete="off" />
+            </label>
+
+            <div class="catalog-toolbar__filters">
+              <div class="select-wrap">
+                <select id="inventoryStatusFilter" aria-label="Filter inventory by stock status">
+                  <option value="">All stock statuses</option>
+                  <option value="in">In stock</option>
+                  <option value="low">Low stock</option>
+                  <option value="out">Out of stock</option>
+                </select>
+                <svg class="icon select-wrap__chevron" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+              </div>
+
+              <div class="select-wrap">
+                <select id="inventorySort" aria-label="Sort inventory">
+                  <option value="name-asc">Name: A to Z</option>
+                  <option value="stock-asc">Stock: Low to High</option>
+                  <option value="stock-desc">Stock: High to Low</option>
+                </select>
+                <svg class="icon select-wrap__chevron" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+              </div>
+
+              <button class="button button--ghost button--compact" type="button" id="inventoryClearFilters" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <div class="catalog-results">
+            <div class="products-table-wrap" id="inventoryTableWrap" hidden>
+              <table class="products-table inventory-table" id="inventoryTable">
+                <caption class="sr-only">Inventory stock levels for every product</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Current stock</th>
+                    <th scope="col">Adjust by 1</th>
+                    <th scope="col">Low-stock threshold</th>
+                  </tr>
+                </thead>
+                <tbody id="inventoryTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="catalog-empty" id="inventoryEmpty">
+              <span class="catalog-empty__icon" aria-hidden="true">
+                <svg class="icon"><use href="#icon-inventory"></use></svg>
+              </span>
+              <h3 id="inventoryEmptyTitle">No products to manage</h3>
+              <p id="inventoryEmptyText">Add products to your catalog first, then come back here to track and adjust their stock.</p>
+              <div class="catalog-empty__actions">
+                <a class="button button--primary" href="#products" id="inventoryEmptyManage">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-products"></use></svg>
+                  Go to Products
+                </a>
+                <button class="button button--ghost" type="button" id="inventoryEmptyClear" hidden>Clear filters</button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="catalog-footer">
+            <p id="inventoryCountLabel" aria-live="polite">0 products</p>
+            <p class="catalog-footer__storage" id="inventoryStorageStatus">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="inventoryStorageStatusText">Stock changes saved locally in your browser</span>
+            </p>
+          </footer>
+        </section>
+
+        <section class="panel inventory-history-panel" aria-labelledby="stock-history-title">
+          <div class="catalog-panel__header">
+            <div class="catalog-panel__heading">
+              <span class="catalog-panel__eyebrow">Audit trail</span>
+              <h2 class="catalog-panel__title" id="stock-history-title">Stock adjustment history</h2>
+              <p class="catalog-panel__subtitle">Every stock change is recorded here, newest first.</p>
+            </div>
+            <span class="panel__tag" id="stockHistoryCount" aria-live="polite">0 entries</span>
+          </div>
+
+          <div class="inventory-history-wrap" id="stockHistoryTableWrap" hidden>
+            <table class="products-table inventory-history-table" id="stockHistoryTable">
+              <caption class="sr-only">Recorded stock adjustments</caption>
+              <thead>
+                <tr>
+                  <th scope="col">When</th>
+                  <th scope="col">Product</th>
+                  <th scope="col">Type</th>
+                  <th scope="col">Quantity</th>
+                  <th scope="col">Previous</th>
+                  <th scope="col">New</th>
+                </tr>
+              </thead>
+              <tbody id="stockHistoryTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="catalog-empty inventory-history-empty" id="stockHistoryEmpty">
+            <span class="catalog-empty__icon" aria-hidden="true">
+              <svg class="icon"><use href="#icon-activity"></use></svg>
+            </span>
+            <h3>No stock adjustments yet</h3>
+            <p>Increase or decrease a product&rsquo;s stock above and the change will appear here with a timestamp.</p>
+          </div>
+        </section>
       </section>
 
-      <section class="page" id="orders" data-page="orders" hidden>
-        <div class="placeholder">
-          <span class="placeholder__icon" aria-hidden="true">
-            <svg class="icon"><use href="#icon-orders"></use></svg>
-          </span>
-          <span class="placeholder__badge">Next stage</span>
-          <h2>Order management is coming soon</h2>
-          <p>You will be able to review, update, and track customer orders from this section. Order business logic has not been implemented yet.</p>
-        </div>
+      <section class="page orders-page" id="orders" data-page="orders" hidden>
+        <section class="catalog-metrics" aria-label="Order summary">
+          <article class="catalog-metric">
+            <span class="catalog-metric__icon catalog-metric__icon--violet" aria-hidden="true">
+              <svg class="icon"><use href="#icon-orders"></use></svg>
+            </span>
+            <div class="catalog-metric__body">
+              <span class="catalog-metric__label">Total orders</span>
+              <strong class="catalog-metric__value" id="ordersMetricTotal">0</strong>
+            </div>
+          </article>
+
+          <article class="catalog-metric">
+            <span class="catalog-metric__icon catalog-metric__icon--amber" aria-hidden="true">
+              <svg class="icon"><use href="#icon-alert"></use></svg>
+            </span>
+            <div class="catalog-metric__body">
+              <span class="catalog-metric__label">Pending orders</span>
+              <strong class="catalog-metric__value" id="ordersMetricPending">0</strong>
+            </div>
+          </article>
+
+          <article class="catalog-metric">
+            <span class="catalog-metric__icon catalog-metric__icon--green" aria-hidden="true">
+              <svg class="icon"><use href="#icon-check-circle"></use></svg>
+            </span>
+            <div class="catalog-metric__body">
+              <span class="catalog-metric__label">Completed</span>
+              <strong class="catalog-metric__value" id="ordersMetricCompleted">0</strong>
+            </div>
+          </article>
+
+          <article class="catalog-metric">
+            <span class="catalog-metric__icon catalog-metric__icon--cyan" aria-hidden="true">
+              <svg class="icon"><use href="#icon-dollar"></use></svg>
+            </span>
+            <div class="catalog-metric__body">
+              <span class="catalog-metric__label">Active order value</span>
+              <strong class="catalog-metric__value" id="ordersMetricRevenue">$0.00</strong>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel catalog-panel" aria-labelledby="orders-title">
+          <div class="catalog-panel__header">
+            <div class="catalog-panel__heading">
+              <span class="catalog-panel__eyebrow">Order management</span>
+              <h2 class="catalog-panel__title" id="orders-title">Customer orders</h2>
+              <p class="catalog-panel__subtitle">Create orders, follow their progress, and cancel them safely when plans change.</p>
+            </div>
+            <button class="button button--primary" type="button" data-open-order-dialog>
+              <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+              Create order
+            </button>
+          </div>
+
+          <div class="catalog-toolbar" id="ordersToolbar" hidden>
+            <label class="search-field" for="orderSearch">
+              <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+              <span class="sr-only">Search orders by order ID or customer name</span>
+              <input type="search" id="orderSearch" name="orderSearch" placeholder="Search by order ID or customer..." autocomplete="off" />
+            </label>
+
+            <div class="catalog-toolbar__filters">
+              <div class="select-wrap">
+                <select id="orderStatusFilter" aria-label="Filter orders by status">
+                  <option value="">All statuses</option>
+                  <option value="pending">Pending</option>
+                  <option value="processing">Processing</option>
+                  <option value="shipped">Shipped</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+                <svg class="icon select-wrap__chevron" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+              </div>
+
+              <button class="button button--ghost button--compact" type="button" id="orderClearFilters" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <div class="catalog-results">
+            <div class="products-table-wrap" id="ordersTableWrap" hidden>
+              <table class="products-table orders-data-table" id="ordersTable">
+                <caption class="sr-only">Customer orders with status, totals, and actions</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Order</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Items</th>
+                    <th scope="col">Created</th>
+                    <th scope="col">Total</th>
+                    <th scope="col">Status</th>
+                    <th scope="col"><span class="sr-only">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="catalog-empty" id="ordersEmpty">
+              <span class="catalog-empty__icon" aria-hidden="true">
+                <svg class="icon"><use href="#icon-orders"></use></svg>
+              </span>
+              <h3 id="ordersEmptyTitle">No orders yet</h3>
+              <p id="ordersEmptyText">Create your first customer order. Product stock will be reduced automatically when the order is placed.</p>
+              <div class="catalog-empty__actions">
+                <button class="button button--primary" type="button" id="ordersEmptyCreate" data-open-order-dialog>
+                  <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+                  Create order
+                </button>
+                <a class="button button--ghost" href="#products" id="ordersEmptyManage">
+                  <svg class="icon" aria-hidden="true"><use href="#icon-products"></use></svg>
+                  Manage products
+                </a>
+                <button class="button button--ghost" type="button" id="ordersEmptyClear" hidden>Clear filters</button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="catalog-footer">
+            <p id="orderCountLabel" aria-live="polite">0 orders</p>
+            <p class="catalog-footer__storage" id="ordersStorageStatus">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="ordersStorageStatusText">Orders saved locally in your browser</span>
+            </p>
+          </footer>
+        </section>
       </section>
 
-      <section class="page" id="activity" data-page="activity" hidden>
-        <div class="placeholder">
-          <span class="placeholder__icon" aria-hidden="true">
-            <svg class="icon"><use href="#icon-activity"></use></svg>
-          </span>
-          <span class="placeholder__badge">Next stage</span>
-          <h2>Activity history is on the way</h2>
-          <p>Recent changes across products, stock, and orders will appear here once those modules are built. This is only the navigation placeholder.</p>
-        </div>
+      <section class="page activity-page" id="activity" data-page="activity" hidden>
+        <section class="panel catalog-panel" aria-labelledby="activity-title">
+          <div class="catalog-panel__header">
+            <div class="catalog-panel__heading">
+              <span class="catalog-panel__eyebrow">Workspace history</span>
+              <h2 class="catalog-panel__title" id="activity-title">Recent activity</h2>
+              <p class="catalog-panel__subtitle">A timeline of successful product, inventory, and order changes.</p>
+            </div>
+          </div>
+
+          <div class="catalog-toolbar" id="activityToolbar" hidden>
+            <label class="search-field" for="activitySearch">
+              <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+              <span class="sr-only">Search activities</span>
+              <input type="search" id="activitySearch" name="activitySearch" placeholder="Search activities..." autocomplete="off" />
+            </label>
+
+            <div class="catalog-toolbar__filters">
+              <div class="select-wrap">
+                <select id="activityTypeFilter" aria-label="Filter activities by type">
+                  <option value="">All activity types</option>
+                  <optgroup label="Products">
+                    <option value="product-created">Product created</option>
+                    <option value="product-updated">Product updated</option>
+                    <option value="product-deleted">Product deleted</option>
+                  </optgroup>
+                  <optgroup label="Inventory">
+                    <option value="stock-increased">Stock increased</option>
+                    <option value="stock-decreased">Stock decreased</option>
+                  </optgroup>
+                  <optgroup label="Orders">
+                    <option value="order-created">Order created</option>
+                    <option value="order-status-changed">Order status changed</option>
+                    <option value="order-cancelled">Order cancelled</option>
+                  </optgroup>
+                </select>
+                <svg class="icon select-wrap__chevron" aria-hidden="true"><use href="#icon-chevron-down"></use></svg>
+              </div>
+
+              <button class="button button--ghost button--compact" type="button" id="activityClearFilters" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <div class="catalog-results">
+            <ol class="activity-list" id="activityList" aria-label="Activity timeline" hidden></ol>
+
+            <div class="catalog-empty" id="activityEmpty">
+              <span class="catalog-empty__icon" aria-hidden="true">
+                <svg class="icon"><use href="#icon-activity"></use></svg>
+              </span>
+              <h3 id="activityEmptyTitle">No activity yet</h3>
+              <p id="activityEmptyText">Successful product, inventory, and order changes will appear here as you use StockFlow.</p>
+              <div class="catalog-empty__actions">
+                <button class="button button--ghost" type="button" id="activityEmptyClear" hidden>Clear filters</button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="catalog-footer">
+            <p id="activityCountLabel" aria-live="polite">0 activities</p>
+            <p class="catalog-footer__storage" id="activityStorageStatus">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span id="activityStorageStatusText">Activity saved locally in your browser</span>
+            </p>
+          </footer>
+        </section>
       </section>
     </main>
   </div>
 
+  <dialog class="modal" id="productDialog" aria-labelledby="productDialogTitle" aria-describedby="productDialogDescription">
+    <form class="modal__panel" id="productForm" novalidate>
+      <div class="modal__header">
+        <div>
+          <span class="modal__eyebrow" id="productDialogEyebrow">New product</span>
+          <h2 class="modal__title" id="productDialogTitle">Add product</h2>
+          <p class="modal__description" id="productDialogDescription">Create a product and set its stock threshold.</p>
+        </div>
+        <button class="icon-button" type="button" data-close-product-dialog aria-label="Close product form">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <input type="hidden" id="productId" name="productId" />
+
+        <div class="form-grid">
+          <label class="form-field form-field--full" for="productName">
+            <span class="form-field__label">Product name <span class="form-field__required" aria-hidden="true">*</span></span>
+            <input class="form-input" type="text" id="productName" name="productName" placeholder="e.g. Wireless Headphones" maxlength="80" autocomplete="off" required aria-describedby="productNameError" />
+            <span class="form-field__error" id="productNameError"></span>
+          </label>
+
+          <label class="form-field form-field--half" for="productSku">
+            <span class="form-field__label">SKU <span class="form-field__required" aria-hidden="true">*</span></span>
+            <input class="form-input" type="text" id="productSku" name="productSku" placeholder="e.g. WH-1000" maxlength="32" autocomplete="off" spellcheck="false" required aria-describedby="productSkuHint productSkuError" />
+            <span class="form-field__hint" id="productSkuHint">Must be unique. Saved in uppercase.</span>
+            <span class="form-field__error" id="productSkuError"></span>
+          </label>
+
+          <label class="form-field form-field--half" for="productCategory">
+            <span class="form-field__label">Category <span class="form-field__required" aria-hidden="true">*</span></span>
+            <input class="form-input" type="text" id="productCategory" name="productCategory" placeholder="e.g. Electronics" maxlength="40" autocomplete="off" list="categorySuggestions" required aria-describedby="productCategoryError" />
+            <span class="form-field__error" id="productCategoryError"></span>
+          </label>
+
+          <label class="form-field form-field--third" for="productPrice">
+            <span class="form-field__label">Price <span class="form-field__required" aria-hidden="true">*</span></span>
+            <span class="input-with-prefix">
+              <span class="input-prefix" aria-hidden="true">$</span>
+              <input class="form-input" type="number" id="productPrice" name="productPrice" placeholder="0.00" min="0" step="0.01" inputmode="decimal" required aria-describedby="productPriceError" />
+            </span>
+            <span class="form-field__error" id="productPriceError"></span>
+          </label>
+
+          <label class="form-field form-field--third" for="productStock">
+            <span class="form-field__label">Stock quantity <span class="form-field__required" aria-hidden="true">*</span></span>
+            <input class="form-input" type="number" id="productStock" name="productStock" placeholder="0" min="0" step="1" inputmode="numeric" required aria-describedby="productStockError" />
+            <span class="form-field__error" id="productStockError"></span>
+          </label>
+
+          <label class="form-field form-field--third" for="productThreshold">
+            <span class="form-field__label">Low-stock threshold <span class="form-field__required" aria-hidden="true">*</span></span>
+            <input class="form-input" type="number" id="productThreshold" name="productThreshold" placeholder="10" min="0" step="1" inputmode="numeric" required aria-describedby="productThresholdError" />
+            <span class="form-field__error" id="productThresholdError"></span>
+          </label>
+        </div>
+
+        <datalist id="categorySuggestions">
+          <option value="Electronics"></option>
+          <option value="Accessories"></option>
+          <option value="Wearables"></option>
+          <option value="Audio"></option>
+          <option value="Office"></option>
+          <option value="Home"></option>
+          <option value="Sports"></option>
+        </datalist>
+      </div>
+
+      <div class="modal__footer">
+        <p class="modal__hint"><span aria-hidden="true">*</span> Required fields</p>
+        <div class="modal__actions">
+          <button class="button button--ghost" type="button" data-close-product-dialog>Cancel</button>
+          <button class="button button--primary" type="submit" id="productSubmitButton">Add product</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal--small" id="deleteDialog" aria-labelledby="deleteDialogTitle" aria-describedby="deleteDialogDescription">
+    <div class="modal__panel">
+      <div class="modal__header modal__header--danger">
+        <span class="modal__danger-icon" aria-hidden="true">
+          <svg class="icon"><use href="#icon-trash"></use></svg>
+        </span>
+        <div>
+          <h2 class="modal__title" id="deleteDialogTitle">Delete product?</h2>
+          <p class="modal__description" id="deleteDialogDescription">
+            This permanently removes <strong id="deleteProductName">this product</strong> from your catalog. This action cannot be undone.
+          </p>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <div class="modal__actions">
+          <button class="button button--ghost" type="button" id="deleteCancelButton">Cancel</button>
+          <button class="button button--danger" type="button" id="deleteConfirmButton">Delete product</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal--wide" id="createOrderDialog" aria-labelledby="createOrderTitle" aria-describedby="createOrderDescription">
+    <form class="modal__panel" id="createOrderForm" novalidate>
+      <div class="modal__header">
+        <div>
+          <span class="modal__eyebrow">New order</span>
+          <h2 class="modal__title" id="createOrderTitle">Create order</h2>
+          <p class="modal__description" id="createOrderDescription">Choose products and quantities. Stock is reduced as soon as the order is created.</p>
+        </div>
+        <button class="icon-button" type="button" data-close-order-dialog aria-label="Close create order form">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <div class="form-grid">
+          <label class="form-field form-field--full" for="orderCustomerName">
+            <span class="form-field__label">Customer name <span class="form-field__required" aria-hidden="true">*</span></span>
+            <input class="form-input" type="text" id="orderCustomerName" name="orderCustomerName" placeholder="e.g. Alex Morgan" maxlength="80" autocomplete="off" required aria-describedby="orderCustomerError" />
+            <span class="form-field__error" id="orderCustomerError"></span>
+          </label>
+        </div>
+
+        <section class="order-form-section" aria-labelledby="orderItemsTitle">
+          <div class="order-form-section__header">
+            <div>
+              <h3 class="order-form-section__title" id="orderItemsTitle">Order items</h3>
+              <p class="order-form-section__hint">Only products with available stock can be added.</p>
+            </div>
+            <span class="order-form-section__tag" id="orderLineCount">0 items</span>
+          </div>
+
+          <div class="order-lines" id="orderLines"></div>
+
+          <p class="order-form-empty" id="orderFormEmpty" hidden>
+            No products with available stock. Add products or increase inventory before creating an order.
+          </p>
+
+          <button class="button button--ghost button--compact order-form-add" type="button" id="addOrderLine">
+            <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>
+            Add another product
+          </button>
+          <p class="form-field__error" id="orderItemsError"></p>
+        </section>
+
+        <div class="order-form-summary" aria-live="polite">
+          <div class="order-form-summary__row">
+            <span>Subtotal</span>
+            <strong id="orderFormSubtotal">$0.00</strong>
+          </div>
+          <div class="order-form-summary__row order-form-summary__row--total">
+            <span>Total</span>
+            <strong id="orderFormTotal">$0.00</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal__footer">
+        <p class="modal__hint">Product stock is updated when the order is created.</p>
+        <div class="modal__actions">
+          <button class="button button--ghost" type="button" data-close-order-dialog>Cancel</button>
+          <button class="button button--primary" type="submit" id="orderSubmitButton">Create order</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="modal modal--wide" id="orderDetailsDialog" aria-labelledby="orderDetailsTitle">
+    <div class="modal__panel order-details">
+      <div class="modal__header">
+        <div>
+          <span class="modal__eyebrow">Order details</span>
+          <h2 class="modal__title" id="orderDetailsTitle">Order</h2>
+          <p class="modal__description" id="orderDetailsMeta">Placed recently</p>
+        </div>
+        <button class="icon-button" type="button" data-close-order-details aria-label="Close order details">
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <div class="order-details__summary">
+          <div class="order-detail-card">
+            <span class="order-detail-card__label">Customer</span>
+            <strong class="order-detail-card__value" id="orderDetailsCustomer">&mdash;</strong>
+          </div>
+          <div class="order-detail-card">
+            <span class="order-detail-card__label">Status</span>
+            <div class="order-detail-card__value" id="orderDetailsStatus"></div>
+          </div>
+          <div class="order-detail-card">
+            <span class="order-detail-card__label">Created</span>
+            <strong class="order-detail-card__value order-detail-card__value--small" id="orderDetailsCreated">&mdash;</strong>
+          </div>
+          <div class="order-detail-card">
+            <span class="order-detail-card__label">Total</span>
+            <strong class="order-detail-card__value order-detail-card__value--accent" id="orderDetailsTotal">$0.00</strong>
+          </div>
+        </div>
+
+        <section class="order-details__items" aria-labelledby="orderDetailsItemsTitle">
+          <div class="order-details__items-header">
+            <h3 class="order-details__items-title" id="orderDetailsItemsTitle">Items</h3>
+            <span class="order-details__items-count" id="orderDetailsItemCount">0 items</span>
+          </div>
+          <div class="order-details__table-wrap">
+            <table class="order-details-table">
+              <caption class="sr-only">Products in this order</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Product</th>
+                  <th scope="col">Unit price</th>
+                  <th scope="col">Qty</th>
+                  <th scope="col">Line total</th>
+                </tr>
+              </thead>
+              <tbody id="orderDetailsItemsBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="order-details__totals">
+          <div class="order-details__total-row">
+            <span>Subtotal</span>
+            <strong id="orderDetailsSubtotal">$0.00</strong>
+          </div>
+          <div class="order-details__total-row order-details__total-row--grand">
+            <span>Total</span>
+            <strong id="orderDetailsTotalValue">$0.00</strong>
+          </div>
+        </div>
+
+        <p class="order-details__note" id="orderDetailsNote"></p>
+      </div>
+
+      <div class="modal__footer">
+        <p class="modal__hint">Cancelling an order restores its product stock.</p>
+        <div class="modal__actions">
+          <button class="button button--danger" type="button" id="orderDetailsCancelButton">Cancel order</button>
+          <button class="button button--ghost" type="button" data-close-order-details>Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal modal--small" id="cancelOrderDialog" aria-labelledby="cancelOrderTitle" aria-describedby="cancelOrderDescription">
+    <div class="modal__panel">
+      <div class="modal__header modal__header--danger">
+        <span class="modal__danger-icon" aria-hidden="true">
+          <svg class="icon"><use href="#icon-ban"></use></svg>
+        </span>
+        <div>
+          <h2 class="modal__title" id="cancelOrderTitle">Cancel order?</h2>
+          <p class="modal__description" id="cancelOrderDescription">
+            This cancels <strong id="cancelOrderId">this order</strong> and restores every item to product stock. This action cannot be undone.
+          </p>
+        </div>
+      </div>
+      <div class="modal__footer">
+        <div class="modal__actions">
+          <button class="button button--ghost" type="button" id="cancelOrderKeepButton">Keep order</button>
+          <button class="button button--danger" type="button" id="cancelOrderConfirmButton">Cancel order</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
   <p class="sr-only" id="routeAnnouncer" aria-live="polite"></p>
+  <script src="js/storage.js" defer></script>
+  <script src="js/activity.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/inventory.js" defer></script>
+  <script src="js/orders.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

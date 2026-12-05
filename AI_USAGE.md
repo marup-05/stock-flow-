@@ -114,3 +114,190 @@ After completing the task:
 
 **Important:** Complete only the project setup and initial dashboard UI. Do not start implementing the next development stages.
 
+## Prompt-2
+Continue developing my existing StockFlow project.
+
+I want to complete two tasks in this stage:
+
+## Task 1: Redesign Logo and Browser Favicon
+
+Redesign the current StockFlow logo.
+
+Logo requirements:
+- Do NOT use a box, package, or cube icon.
+- Create a unique and modern inventory-related symbol using stock bars and a circular flow/arrow concept.
+- The design should look professional and fit the existing dark dashboard theme.
+- Keep the StockFlow brand name beside the symbol.
+- Update every existing logo instance.
+- Update the browser tab favicon to match the new logo.
+- Keep the logo clean and recognizable at small favicon sizes.
+- Prefer inline SVG or the existing favicon approach.
+- Do not add external icon libraries.
+
+## Task 2: Implement the Products Page
+
+The Products page is currently an empty placeholder. Make it fully functional.
+
+Product fields:
+- Unique ID
+- Product Name
+- SKU
+- Category
+- Price
+- Stock Quantity
+- Low-stock Threshold
+
+Required functionality:
+
+1. Add a new product.
+2. Edit an existing product.
+3. Delete a product with a confirmation dialog.
+4. Search products by name or SKU.
+5. Filter products by category.
+6. Sort products by price and stock quantity.
+7. Validate all required fields.
+8. Prevent duplicate SKUs.
+9. Prevent negative price, stock quantity, and threshold values.
+10. Display a clear empty state when no products exist.
+11. Show appropriate success and error messages.
+
+## LocalStorage
+
+- Save products in LocalStorage.
+- Load saved products when the application starts.
+- Keep product data after refreshing the browser.
+- Use the existing js/storage.js file if appropriate.
+
+## Design Requirements
+
+- Follow the existing StockFlow dashboard design.
+- Maintain the current dark theme, colors, typography, spacing, and sidebar.
+- Make the Products page responsive on desktop, tablet, and mobile.
+- Use a clean product table or responsive layout.
+- Add a clear Add Product button.
+- Use a modal or suitable form for adding and editing products.
+
+## Important Project Restrictions
+
+- Use only HTML5, CSS3, and Vanilla JavaScript ES6+.
+- Do not use React, Next.js, Vue, or any frontend framework.
+- Do not add a backend or external database.
+- Preserve the existing five-section SPA navigation.
+- Do not break Dashboard, Inventory, Orders, or Activity navigation.
+- Do not implement Inventory, Orders, or Activity functionality yet.
+- Do not unnecessarily change unrelated files.
+- Inspect the existing code before making changes.
+- Reuse the existing project structure and JavaScript modules.
+
+## Completion Report
+
+After finishing:
+1. List the exact files modified.
+2. Explain the new logo and favicon implementation.
+3. Explain the Products functionality.
+4. Explain how LocalStorage works.
+5. Tell me how to test each feature.
+6. Mention any unfinished functionality honestly.
+
+Complete only these two tasks in this stage.
+
+## prompt-3
+Continue my existing StockFlow project. Implement the Inventory Management page.
+
+Requirements:
+1. Display all existing products from the Products module with their current stock quantities.
+2. Allow increasing stock.
+3. Allow decreasing stock.
+4. Never allow stock to become negative.
+5. Allow updating each product's low-stock threshold.
+6. Display Low Stock and Out of Stock products.
+7. Maintain stock adjustment history with product name, adjustment type, quantity, previous stock, new stock, and timestamp.
+8. Save stock changes and adjustment history in LocalStorage.
+9. Show success/error messages and proper empty states.
+10. Make the page responsive.
+
+Important:
+- Reuse existing products from js/storage.js and js/products.js.
+- Update the original product's stock quantity. Do not create duplicate product records.
+- Keep Products CRUD and existing Dashboard working.
+- Preserve the current logo, favicon, theme, sidebar, and SPA navigation.
+- Use only HTML, CSS, and Vanilla JavaScript.
+- Inspect existing code before editing.
+- Do not implement Orders or Activity yet.
+- Do not modify unrelated files.
+
+After completion, list modified files and explain how to test all Inventory features. Do not claim unfinished features are complete.
+
+## Prompt-4
+Continue developing my existing StockFlow project.
+
+Implement the complete Orders Management page.
+
+## Order Features
+
+1. Create a new order.
+2. Select existing products from the Products module.
+3. Add multiple products and quantities to one order.
+4. Automatically calculate subtotal and total amount.
+5. Generate a unique order ID.
+6. Display all orders in a table.
+7. View complete order details.
+8. Search orders by order ID or customer name.
+9. Filter orders by status.
+10. Update order status.
+11. Cancel an order with confirmation.
+
+## Important Business Rules
+
+- Creating an order must automatically decrease the corresponding product stock.
+- Prevent orders when requested quantity exceeds available stock.
+- Prevent orders with zero or invalid quantities.
+- Cancelling an order must restore its product stock.
+- Cancelling the same order multiple times must never restore stock more than once.
+- A completed order cannot be changed back to Pending.
+- Update product stock in the existing LocalStorage product records.
+- Record stock changes in the existing inventory adjustment history where appropriate.
+
+## Order Information
+
+Each order should contain:
+- Unique order ID
+- Customer name
+- Selected products
+- Product quantities
+- Unit prices
+- Total amount
+- Order status
+- Created timestamp
+
+## LocalStorage
+
+- Persist orders in LocalStorage.
+- Load existing orders after refresh.
+- Reuse existing Products and Inventory storage logic.
+- Never create duplicate product records.
+
+## UI Requirements
+
+- Follow the existing StockFlow dark dashboard design.
+- Add an organized order table.
+- Add Create Order modal/form.
+- Add Order Details view/modal.
+- Add confirmation before cancellation.
+- Include empty states and success/error notifications.
+- Ensure responsive desktop, tablet, and mobile layouts.
+
+## Restrictions
+
+- Use HTML5, CSS3, and Vanilla JavaScript only.
+- No backend or external database.
+- Preserve existing logo, favicon, sidebar, and SPA navigation.
+- Keep Products and Inventory functionality working.
+- Inspect existing code before editing.
+- Do not implement Activity Log or Dashboard real statistics yet.
+- Avoid modifying unrelated files.
+
+## Completion Report
+
+List modified files, explain order-stock integration, and provide testing instructions. Report unfinished functionality honestly.
+
