@@ -95,6 +95,12 @@
     document.title = meta.documentTitle;
 
     currentRoute = route;
+
+    // Let feature modules initialize or animate their first visible render.
+    window.dispatchEvent(
+      new CustomEvent("stockflow:route-changed", { detail: { route } }),
+    );
+
     closeSidebar();
 
     if (isRouteChange) {

@@ -15,7 +15,8 @@
   }                  
 
   const elements = {
-    toolbar: document.getElementById("activityToolbar"),         
+    toolbar: document.getElementById("activityToolbar"),
+    skeleton: document.getElementById("activitySkeleton"),
     list: document.getElementById("activityList"),
     search: document.getElementById("activitySearch"),
     typeFilter: document.getElementById("activityTypeFilter"),
@@ -31,6 +32,7 @@
 
   const requiredElements = [
     elements.toolbar,
+    elements.skeleton,
     elements.list,
     elements.search,
     elements.typeFilter,
@@ -95,6 +97,7 @@
   };
 
   let activities = [];
+  let hasInitialized = false;
 
   /* ------------------------------------------------------------------------
      Data helpers
@@ -252,6 +255,9 @@
   }
 
   function renderActivities() {
+    elements.skeleton.hidden = true;
+    hasInitialized = true;
+
     if (activities.length === 0) {
       elements.search.value = "";
       elements.typeFilter.value = "";
@@ -332,13 +338,24 @@
 
   window.StockFlowActivityLog = Object.freeze({ log: logActivity });
 
+  window.addEventListener("stockflow:route-changed", (event) => {
+    if (!event.detail || event.detail.route !== "activity" || hasInitialized) {
+      return;
+    }
+
+    // Keep the skeleton visible for the first painted frame of this route.
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        activities = getStoredActivities();
+        renderActivities();
+      });
+    });
+  });
+
   if (!storage.isAvailable()) {
     elements.storageStatus.classList.add("catalog-footer__storage--warning");
     elements.storageStatus.querySelector(".live-dot").classList.add("live-dot--muted");
     elements.storageStatusText.textContent =
       "LocalStorage unavailable — activity cannot be saved";
   }
-
-  activities = getStoredActivities();
-  renderActivities();
 })();

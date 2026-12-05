@@ -26,6 +26,7 @@
     // Catalog
     toolbar: document.getElementById("ordersToolbar"),
     tableWrap: document.getElementById("ordersTableWrap"),
+    tableSkeleton: document.getElementById("ordersTableSkeleton"),
     tableBody: document.getElementById("ordersTableBody"),
     search: document.getElementById("orderSearch"),
     statusFilter: document.getElementById("orderStatusFilter"),
@@ -86,6 +87,7 @@
     elements.metrics.revenue,
     elements.toolbar,
     elements.tableWrap,
+    elements.tableSkeleton,
     elements.tableBody,
     elements.search,
     elements.statusFilter,
@@ -186,6 +188,7 @@
   let lineSequence = 0;
   let pendingCancelOrderId = null;
   let currentDetailsOrderId = null;
+  let hasInitialized = false;
 
   /* ------------------------------------------------------------------------
      Helpers
@@ -546,6 +549,9 @@
   }
 
   function renderOrders() {
+    elements.tableSkeleton.hidden = true;
+    hasInitialized = true;
+
     if (orders.length === 0) {
       elements.search.value = "";
       elements.statusFilter.value = "";
@@ -1642,13 +1648,24 @@
   /* ------------------------------------------------------------------------
      Initialization
      ------------------------------------------------------------------------ */
+  window.addEventListener("stockflow:route-changed", (event) => {
+    if (!event.detail || event.detail.route !== "orders" || hasInitialized) {
+      return;
+    }
+
+    // Keep the skeleton visible for the first painted frame of this route.
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        orders = loadOrders();
+        products = loadProducts();
+        renderOrders();
+      });
+    });
+  });
+
   if (!storage.isAvailable()) {
     elements.storageStatus.classList.add("catalog-footer__storage--warning");
     elements.storageStatus.querySelector(".live-dot").classList.add("live-dot--muted");
     elements.storageStatusText.textContent = "LocalStorage unavailable — orders cannot be saved";
   }
-
-  orders = loadOrders();
-  products = loadProducts();
-  renderOrders();
 })();

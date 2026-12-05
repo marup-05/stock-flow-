@@ -23,6 +23,7 @@
     },
     toolbar: document.getElementById("inventoryToolbar"),
     tableWrap: document.getElementById("inventoryTableWrap"),
+    tableSkeleton: document.getElementById("inventoryTableSkeleton"),
     tableBody: document.getElementById("inventoryTableBody"),
     search: document.getElementById("inventorySearch"),
     statusFilter: document.getElementById("inventoryStatusFilter"),
@@ -50,6 +51,7 @@
     elements.metrics.outOfStock,
     elements.toolbar,
     elements.tableWrap,
+    elements.tableSkeleton,
     elements.tableBody,
     elements.search,
     elements.statusFilter,
@@ -90,6 +92,7 @@
 
   let products = loadProducts();
   let stockHistory = loadHistory();
+  let hasInitialized = false;
 
   /* ------------------------------------------------------------------------
      Helpers
@@ -388,6 +391,8 @@
   }
 
   function renderInventory() {
+    elements.tableSkeleton.hidden = true;
+    hasInitialized = true;
     updateMetrics();
 
     const visibleProducts = getVisibleProducts();
@@ -711,12 +716,29 @@
   /* ------------------------------------------------------------------------
      Initialization
      ------------------------------------------------------------------------ */
+  window.addEventListener("stockflow:route-changed", (event) => {
+    if (!event.detail || event.detail.route !== "inventory") {
+      return;
+    }
+
+    if (hasInitialized) {
+      renderInventory();
+      renderHistory();
+      return;
+    }
+
+    // Keep the skeleton visible for the first painted frame of this route.
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        renderInventory();
+        renderHistory();
+      });
+    });
+  });
+
   if (!storage.isAvailable()) {
     elements.storageStatus.classList.add("catalog-footer__storage--warning");
     elements.storageStatus.querySelector(".live-dot").classList.add("live-dot--muted");
     elements.storageStatusText.textContent = "LocalStorage unavailable — stock changes cannot be saved";
   }
-
-  renderInventory();
-  renderHistory();
 })();

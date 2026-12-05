@@ -23,6 +23,7 @@
     },
     toolbar: document.getElementById("catalogToolbar"),
     tableWrap: document.getElementById("productsTableWrap"),
+    tableSkeleton: document.getElementById("productsTableSkeleton"),
     tableBody: document.getElementById("productsTableBody"),
     search: document.getElementById("productSearch"),
     categoryFilter: document.getElementById("categoryFilter"),
@@ -75,6 +76,7 @@
     elements.metrics.inventoryValue,
     elements.toolbar,
     elements.tableWrap,
+    elements.tableSkeleton,
     elements.tableBody,
     elements.search,
     elements.categoryFilter,
@@ -146,6 +148,7 @@
   let products = loadProducts();
   let editingProductId = null;
   let pendingDeleteId = null;
+  let hasInitialized = false;
 
   /* ------------------------------------------------------------------------
      Helpers
@@ -379,6 +382,8 @@
   }
 
   function renderProducts() {
+    elements.tableSkeleton.hidden = true;
+    hasInitialized = true;
     updateMetrics();
     syncCategoryOptions();
 
@@ -850,11 +855,20 @@
   /* ------------------------------------------------------------------------
      Initialization
      ------------------------------------------------------------------------ */
+  window.addEventListener("stockflow:route-changed", (event) => {
+    if (!event.detail || event.detail.route !== "products" || hasInitialized) {
+      return;
+    }
+
+    // Keep the skeleton visible for the first painted frame of this route.
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(renderProducts);
+    });
+  });
+
   if (!storage.isAvailable()) {
     elements.storageStatus.classList.add("catalog-footer__storage--warning");
     elements.storageStatus.querySelector(".live-dot").classList.add("live-dot--muted");
     elements.storageStatusText.textContent = "LocalStorage unavailable — changes cannot be saved";
   }
-
-  renderProducts();
 })();

@@ -1,6 +1,7 @@
 /* ==========================================================================
    StockFlow - Dashboard module
-   Renders live LocalStorage metrics, recent orders, and top-selling products.
+   Renders live LocalStorage metrics, revenue, order status, stock attention,
+   recent orders, and top-selling products.
    ========================================================================== */
 
 (() => {
@@ -14,6 +15,7 @@
   }
 
   const elements = {
+    statsGrid: dashboardPage.querySelector(".stats-grid"),
     totalProducts: dashboardPage.querySelector('[data-stat="total-products"]'),
     totalOrders: dashboardPage.querySelector('[data-stat="total-orders"]'),
     totalRevenue: dashboardPage.querySelector('[data-stat="total-revenue"]'),
@@ -30,11 +32,23 @@
     healthValue: document.getElementById("dashboardHealthValue"),
     healthLabel: document.getElementById("dashboardHealthLabel"),
     healthCopy: document.getElementById("dashboardHealthCopy"),
+    revenueRange: document.getElementById("dashboardRevenueRange"),
+    revenueChart: document.getElementById("dashboardRevenueChart"),
+    revenueSkeleton: document.getElementById("dashboardRevenueSkeleton"),
+    orderStatusTag: document.getElementById("dashboardOrderStatusTag"),
+    orderStatusChart: document.getElementById("dashboardOrderStatusChart"),
+    orderStatusSkeleton: document.getElementById("dashboardOrderStatusSkeleton"),
+    lowStockList: document.getElementById("dashboardLowStockList"),
+    lowStockSkeleton: document.getElementById("dashboardLowStockSkeleton"),
+    lowStockEmpty: document.getElementById("dashboardLowStockEmpty"),
+    lowStockEmptyTitle: document.getElementById("dashboardLowStockEmptyTitle"),
+    lowStockEmptyText: document.getElementById("dashboardLowStockEmptyText"),
     recentOrdersWrap: document.getElementById("dashboardRecentOrdersWrap"),
     recentOrdersBody: document.getElementById("dashboardRecentOrdersBody"),
     recentOrdersEmpty: document.getElementById("dashboardRecentOrdersEmpty"),
     topProductsTag: document.getElementById("dashboardTopProductsTag"),
     topProductsList: document.getElementById("dashboardTopProductsList"),
+    topProductsSkeleton: document.getElementById("dashboardTopProductsSkeleton"),
     topProductsEmpty: document.getElementById("dashboardTopProductsEmpty"),
     dataStatus: document.getElementById("dashboardDataStatus"),
   };
@@ -67,6 +81,13 @@
     dateStyle: "medium",
     timeStyle: "short",
   });
+  const MONTH_DAY_FORMATTER = new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+  });
+  const WEEKDAY_FORMATTER = new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+  });
   const STATUS_META = {
     pending: { label: "Pending", className: "status--pending" },
     processing: { label: "Processing", className: "status--processing" },
@@ -74,6 +95,7 @@
     completed: { label: "Completed", className: "status--delivered" },
     cancelled: { label: "Cancelled", className: "status--cancelled" },
   };
+  const STATUS_ORDER = ["pending", "processing", "shipped", "completed", "cancelled"];
   const REVENUE_ELIGIBLE_STATUSES = new Set(["pending", "processing", "shipped", "completed"]);
   const AVATAR_CLASSES = ["avatar--indigo", "avatar--cyan", "avatar--amber", "avatar--green", "avatar--rose"];
   const THUMBNAIL_CLASSES = ["product-thumb--violet", "product-thumb--cyan", "product-thumb--amber", "product-thumb--green"];
@@ -90,6 +112,8 @@
     critical: { accent: "#fb7185", glow: "rgba(251, 113, 133, 0.16)" },
     empty: { accent: "#94a3b8", glow: "rgba(148, 163, 184, 0.12)" },
   };
+
+  let hasStarted = false;
 
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, (character) => HTML_ESCAPES[character]);
@@ -134,7 +158,7 @@
     }
 
     const name = typeof rawProduct.name === "string" ? rawProduct.name.trim() : "";
-    const sku = typeof rawProduct.sku === "string" ? rawProduct.sku.trim() : "";
+    const sku = typeof rawProduct.sku === "string" ? rawProduct.sku.trim().toUpperCase() : "";
     const category = typeof rawProduct.category === "string" ? rawProduct.category.trim() : "";
     const price = Number(rawProduct.price);
     const stock = Number(rawProduct.stock);
@@ -142,7 +166,6 @@
 
     if (
       !name ||
-      !sku ||
       !category ||
       !Number.isFinite(price) ||
       !Number.isFinite(stock) ||
@@ -156,6 +179,7 @@
     return {
       id: storedId || `product_${name.toLowerCase().replace(/\s+/g, "-")}`,
       name,
+      sku,
       category,
       price: roundCurrency(Math.max(0, price)),
       stock: Math.max(0, Math.round(stock)),
@@ -253,6 +277,10 @@
     return orders.filter((order) => REVENUE_ELIGIBLE_STATUSES.has(order.status));
   }
 
+  function getNonCancelledOrders(orders) {
+    return orders.filter((order) => order.status !== "cancelled");
+  }
+
   function getRevenueFromOrders(orders) {
     const total = orders.reduce(
       (orderTotal, order) => orderTotal + order.items.reduce((itemTotal, item) => itemTotal + item.lineTotal, 0),
@@ -262,12 +290,75 @@
     return roundCurrency(total);
   }
 
-  function getTopSellingProducts(completedOrders, products) {
+  function startOfDay(date) {
+    const day = new Date(date);
+    day.setHours(0, 0, 0, 0);
+    return day;
+  }
+
+  function getDateKey(date) {
+    const day = new Date(date);
+    return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(
+      day.getDate(),
+    ).padStart(2, "0")}`;
+  }
+
+  function getRevenueLastSevenDays(orders) {
+    const today = startOfDay(new Date());
+    const days = [];
+
+    for (let offset = 6; offset >= 0; offset -= 1) {
+      const date = new Date(today);
+      date.setDate(today.getDate() - offset);
+      days.push({
+        date,
+        key: getDateKey(date),
+        revenue: 0,
+        orders: 0,
+      });
+    }
+
+    const daysByKey = new Map(days.map((day) => [day.key, day]));
+    const eligibleOrders = getRevenueEligibleOrders(orders);
+
+    eligibleOrders.forEach((order) => {
+      const bucket = daysByKey.get(getDateKey(new Date(order.createdAt)));
+
+      if (!bucket) {
+        return;
+      }
+
+      bucket.revenue = roundCurrency(
+        bucket.revenue + order.items.reduce((total, item) => total + item.lineTotal, 0),
+      );
+      bucket.orders += 1;
+    });
+
+    return days;
+  }
+
+  function formatDateRange(startDate, endDate) {
+    return `${MONTH_DAY_FORMATTER.format(startDate)} – ${MONTH_DAY_FORMATTER.format(endDate)}`;
+  }
+
+  function getStatusCounts(orders) {
+    const counts = Object.fromEntries(STATUS_ORDER.map((status) => [status, 0]));
+
+    orders.forEach((order) => {
+      if (Object.prototype.hasOwnProperty.call(counts, order.status)) {
+        counts[order.status] += 1;
+      }
+    });
+
+    return counts;
+  }
+
+  function getTopSellingProducts(orders, products) {
     const productsById = new Map(products.map((product) => [product.id, product]));
     const productsByName = new Map(products.map((product) => [product.name.toLowerCase(), product]));
     const productTotals = new Map();
 
-    completedOrders.forEach((order) => {
+    orders.forEach((order) => {
       order.items.forEach((item) => {
         const key = item.productId ? `id:${item.productId}` : `name:${item.name.toLowerCase()}`;
         const current = productTotals.get(key) || {
@@ -307,6 +398,15 @@
         percentage,
       };
     });
+  }
+
+  function hideSkeletons() {
+    elements.revenueSkeleton.hidden = true;
+    elements.orderStatusSkeleton.hidden = true;
+    elements.lowStockSkeleton.hidden = true;
+    elements.topProductsSkeleton.hidden = true;
+    elements.statsGrid.classList.remove("is-loading");
+    elements.statsGrid.setAttribute("aria-busy", "false");
   }
 
   function renderStats(products, orders) {
@@ -379,6 +479,202 @@
     elements.healthRing.style.boxShadow = `0 0 24px ${color.glow}`;
   }
 
+  function renderRevenueChart(orders) {
+    const days = getRevenueLastSevenDays(orders);
+    const totalRevenue = roundCurrency(days.reduce((total, day) => total + day.revenue, 0));
+    const averageRevenue = roundCurrency(totalRevenue / days.length);
+    const maxRevenue = days.reduce((highest, day) => Math.max(highest, day.revenue), 0);
+    const dateRange = formatDateRange(days[0].date, days[days.length - 1].date);
+
+    elements.revenueRange.textContent = dateRange;
+    elements.revenueChart.innerHTML = `
+      <div class="revenue-chart">
+        <div class="revenue-chart__summary">
+          <div class="revenue-chart__summary-item">
+            <span class="revenue-chart__summary-label">7-day revenue</span>
+            <strong class="revenue-chart__summary-value">${escapeHtml(CURRENCY_FORMATTER.format(totalRevenue))}</strong>
+          </div>
+          <div class="revenue-chart__summary-item revenue-chart__summary-item--right">
+            <span class="revenue-chart__summary-label">Average / day</span>
+            <strong class="revenue-chart__summary-value">${escapeHtml(
+              CURRENCY_FORMATTER.format(averageRevenue),
+            )}</strong>
+          </div>
+        </div>
+
+        <div class="revenue-chart__plot" aria-label="Daily revenue for ${escapeHtml(dateRange)}">
+          ${days
+            .map((day, index) => {
+              const isToday = index === days.length - 1;
+              const height = maxRevenue > 0 && day.revenue > 0 ? Math.max(3, (day.revenue / maxRevenue) * 100) : 0;
+              const orderLabel = `${NUMBER_FORMATTER.format(day.orders)} ${pluralize(day.orders, "order")}`;
+              const dayLabel = isToday ? "Today" : WEEKDAY_FORMATTER.format(day.date);
+              const longDate = DATE_FORMATTER.format(day.date);
+              const ariaLabel = `${longDate}: ${CURRENCY_FORMATTER.format(day.revenue)} from ${orderLabel}`;
+
+              return `
+                <div class="revenue-bar${day.revenue > 0 ? " has-value" : ""}${
+                  isToday ? " is-today" : ""
+                }" role="group" aria-label="${escapeHtml(ariaLabel)}" title="${escapeHtml(ariaLabel)}">
+                  <span class="revenue-bar__value" aria-hidden="true">${
+                    day.revenue > 0 ? escapeHtml(CURRENCY_COMPACT_FORMATTER.format(day.revenue)) : ""
+                  }</span>
+                  <span class="revenue-bar__track" aria-hidden="true">
+                    <span class="revenue-bar__fill" style="--bar-height: ${height.toFixed(2)}%"></span>
+                  </span>
+                  <span class="revenue-bar__label" aria-hidden="true">${escapeHtml(dayLabel)}</span>
+                  <span class="revenue-bar__date" aria-hidden="true">${escapeHtml(
+                    MONTH_DAY_FORMATTER.format(day.date),
+                  )}</span>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `;
+    elements.revenueChart.hidden = false;
+    elements.revenueSkeleton.hidden = true;
+  }
+
+  function renderOrderStatusChart(orders) {
+    const counts = getStatusCounts(orders);
+    const total = orders.length;
+    let cumulative = 0;
+    const segments = STATUS_ORDER.map((status) => {
+      const count = counts[status];
+      const percentage = total > 0 ? (count / total) * 100 : 0;
+      const segment = {
+        status,
+        count,
+        percentage,
+        offset: cumulative,
+      };
+
+      cumulative += percentage;
+      return segment;
+    });
+
+    elements.orderStatusTag.textContent = `${NUMBER_FORMATTER.format(total)} ${pluralize(total, "order")}`;
+    elements.orderStatusChart.innerHTML = `
+      <div class="donut-chart">
+        <div class="donut-chart__visual">
+          <svg class="donut" viewBox="0 0 120 120" role="img" aria-label="${escapeHtml(
+            total > 0
+              ? `${NUMBER_FORMATTER.format(total)} ${pluralize(total, "order")} across five statuses`
+              : "No orders to summarize",
+          )}">
+            <circle class="donut__track" cx="60" cy="60" r="46" fill="none" stroke-width="14"></circle>
+            ${segments
+              .filter((segment) => segment.count > 0)
+              .map(
+                (segment) => `
+                  <circle
+                    class="donut__segment donut__segment--${segment.status}"
+                    cx="60"
+                    cy="60"
+                    r="46"
+                    fill="none"
+                    stroke-width="14"
+                    pathLength="100"
+                    stroke-dasharray="${segment.percentage.toFixed(3)} ${(100 - segment.percentage).toFixed(3)}"
+                    stroke-dashoffset="${(-segment.offset).toFixed(3)}"
+                    transform="rotate(-90 60 60)"
+                  ></circle>
+                `,
+              )
+              .join("")}
+          </svg>
+          <div class="donut-chart__center">
+            <strong>${NUMBER_FORMATTER.format(total)}</strong>
+            <span>${pluralize(total, "order")}</span>
+          </div>
+        </div>
+
+        <ul class="donut-legend" aria-label="Order status breakdown">
+          ${segments
+            .map(
+              (segment) => `
+                <li class="donut-legend__item">
+                  <span class="donut-legend__dot donut-legend__dot--${segment.status}" aria-hidden="true"></span>
+                  <span class="donut-legend__label">${escapeHtml(STATUS_META[segment.status].label)}</span>
+                  <span class="donut-legend__count">${NUMBER_FORMATTER.format(segment.count)}</span>
+                  <span class="donut-legend__percentage">${Math.round(segment.percentage)}%</span>
+                </li>
+              `,
+            )
+            .join("")}
+        </ul>
+      </div>
+    `;
+    elements.orderStatusChart.hidden = false;
+    elements.orderStatusSkeleton.hidden = true;
+  }
+
+  function renderLowStock(products) {
+    const lowStockProducts = getLowStockProducts(products).sort((first, second) => {
+      if (first.stock !== second.stock) {
+        return first.stock - second.stock;
+      }
+
+      if (first.threshold !== second.threshold) {
+        return first.threshold - second.threshold;
+      }
+
+      return first.name.localeCompare(second.name);
+    });
+
+    elements.lowStockSkeleton.hidden = true;
+
+    if (lowStockProducts.length === 0) {
+      elements.lowStockList.hidden = true;
+      elements.lowStockList.replaceChildren();
+      elements.lowStockEmpty.hidden = false;
+
+      if (products.length === 0) {
+        elements.lowStockEmptyTitle.textContent = "No products to monitor";
+        elements.lowStockEmptyText.textContent =
+          "Add products to your catalog and low-stock items will appear here.";
+      } else {
+        elements.lowStockEmptyTitle.textContent = "All products are healthy";
+        elements.lowStockEmptyText.textContent = "No items are at or below their reorder threshold.";
+      }
+
+      return;
+    }
+
+    elements.lowStockEmpty.hidden = true;
+    elements.lowStockList.hidden = false;
+    elements.lowStockList.innerHTML = lowStockProducts
+      .map((product) => {
+        const state = product.stock === 0 ? "out" : "low";
+        const stateLabel = state === "out" ? "Out of stock" : "Low stock";
+        const skuLabel = product.sku || "No SKU";
+
+        return `
+          <article class="attention-item attention-item--${state}">
+            <span class="attention-item__marker attention-item__marker--${state}" aria-hidden="true">
+              <strong>${NUMBER_FORMATTER.format(product.stock)}</strong>
+              <small>left</small>
+            </span>
+            <div class="attention-item__body">
+              <div class="attention-item__top">
+                <span class="attention-item__name" title="${escapeHtml(product.name)}">${escapeHtml(
+                  product.name,
+                )}</span>
+                <span class="stock-badge stock-badge--${state}">${stateLabel}</span>
+              </div>
+              <div class="attention-item__meta">
+                <span class="attention-item__sku">${escapeHtml(skuLabel)}</span>
+                <span>Threshold ${NUMBER_FORMATTER.format(product.threshold)}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
   function getOrderProductSummary(order) {
     const firstItem = order.items[0];
 
@@ -430,10 +726,11 @@
       .join("");
   }
 
-  function renderTopProducts(completedOrders, products) {
-    const topProducts = getTopSellingProducts(completedOrders, products);
+  function renderTopProducts(orders, products) {
+    const topProducts = getTopSellingProducts(orders, products);
     const hasProducts = topProducts.length > 0;
 
+    elements.topProductsSkeleton.hidden = true;
     elements.topProductsTag.hidden = !hasProducts;
     elements.topProductsList.hidden = !hasProducts;
     elements.topProductsEmpty.hidden = hasProducts;
@@ -482,12 +779,30 @@
   function renderDashboard() {
     const products = loadProducts();
     const orders = loadOrders();
-    const completedOrders = orders.filter((order) => order.status === "completed");
+
+    hideSkeletons();
+    hasStarted = true;
 
     renderStats(products, orders);
+    renderRevenueChart(orders);
+    renderOrderStatusChart(orders);
+    renderLowStock(products);
     renderRecentOrders(orders);
-    renderTopProducts(completedOrders, products);
+    renderTopProducts(getNonCancelledOrders(orders), products);
     renderDataStatus();
+  }
+
+  function startDashboard() {
+    if (hasStarted) {
+      return;
+    }
+
+    hasStarted = true;
+
+    // Let the static skeleton paint for one frame before showing live data.
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(renderDashboard);
+    });
   }
 
   function handleStorageChange(event) {
@@ -499,6 +814,13 @@
   window.addEventListener(storage.PRODUCTS_CHANGED_EVENT, renderDashboard);
   window.addEventListener(storage.ORDERS_CHANGED_EVENT, renderDashboard);
   window.addEventListener("storage", handleStorageChange);
+  window.addEventListener("stockflow:route-changed", (event) => {
+    if (event.detail && event.detail.route === "dashboard") {
+      startDashboard();
+    }
+  });
 
-  renderDashboard();
+  if (window.location.hash === "" || window.location.hash === "#dashboard") {
+    startDashboard();
+  }
 })();

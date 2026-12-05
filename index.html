@@ -254,7 +254,7 @@
           </div>
         </section>
 
-        <section class="stats-grid" aria-label="Store statistics">
+        <section class="stats-grid is-loading" aria-label="Store statistics" aria-busy="true">
           <article class="stat-card">
             <div class="stat-card__top">
               <span class="stat-icon stat-icon--violet" aria-hidden="true">
@@ -304,42 +304,126 @@
           </article>
         </section>
 
-        <div class="dashboard-grid">
-          <section class="panel" aria-labelledby="recent-orders-title">
+        <section class="dashboard-split dashboard-split--charts" aria-label="Revenue and order status insights">
+          <section class="panel" aria-labelledby="revenue-chart-title">
             <div class="panel__header">
               <div>
-                <h2 class="panel__title" id="recent-orders-title">Recent Orders</h2>
-                <p class="panel__subtitle">Latest orders from your store</p>
+                <h2 class="panel__title" id="revenue-chart-title">Revenue &middot; Last 7 Days</h2>
+                <p class="panel__subtitle">Daily revenue from non-cancelled orders</p>
               </div>
-              <a class="panel__link" href="#orders">
-                View all
+              <span class="panel__tag" id="dashboardRevenueRange">Last 7 days</span>
+            </div>
+
+            <div class="chart-body" id="dashboardRevenueChart" hidden></div>
+
+            <div class="chart-skeleton" id="dashboardRevenueSkeleton" aria-hidden="true">
+              <div class="chart-skeleton__summary">
+                <span class="skeleton skeleton--line skeleton--w25"></span>
+                <span class="skeleton skeleton--line skeleton--w18"></span>
+              </div>
+              <div class="chart-skeleton__bars">
+                <span class="skeleton skeleton--bar" style="--bar-skeleton-height: 42%"></span>
+                <span class="skeleton skeleton--bar" style="--bar-skeleton-height: 68%"></span>
+                <span class="skeleton skeleton--bar" style="--bar-skeleton-height: 34%"></span>
+                <span class="skeleton skeleton--bar" style="--bar-skeleton-height: 80%"></span>
+                <span class="skeleton skeleton--bar" style="--bar-skeleton-height: 54%"></span>
+                <span class="skeleton skeleton--bar" style="--bar-skeleton-height: 72%"></span>
+                <span class="skeleton skeleton--bar" style="--bar-skeleton-height: 48%"></span>
+              </div>
+              <div class="chart-skeleton__labels">
+                <span class="skeleton skeleton--line skeleton--w8"></span>
+                <span class="skeleton skeleton--line skeleton--w8"></span>
+                <span class="skeleton skeleton--line skeleton--w8"></span>
+                <span class="skeleton skeleton--line skeleton--w8"></span>
+                <span class="skeleton skeleton--line skeleton--w8"></span>
+                <span class="skeleton skeleton--line skeleton--w8"></span>
+                <span class="skeleton skeleton--line skeleton--w8"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="order-status-title">
+            <div class="panel__header">
+              <div>
+                <h2 class="panel__title" id="order-status-title">Orders by Status</h2>
+                <p class="panel__subtitle">Every order, grouped by its current state</p>
+              </div>
+              <span class="panel__tag" id="dashboardOrderStatusTag">0 orders</span>
+            </div>
+
+            <div class="chart-body" id="dashboardOrderStatusChart" hidden></div>
+
+            <div class="chart-skeleton chart-skeleton--donut" id="dashboardOrderStatusSkeleton" aria-hidden="true">
+              <div class="chart-skeleton__donut">
+                <span class="skeleton skeleton--donut"></span>
+              </div>
+              <div class="chart-skeleton__legend">
+                <span class="skeleton skeleton--line skeleton--w70"></span>
+                <span class="skeleton skeleton--line skeleton--w58"></span>
+                <span class="skeleton skeleton--line skeleton--w64"></span>
+                <span class="skeleton skeleton--line skeleton--w52"></span>
+                <span class="skeleton skeleton--line skeleton--w60"></span>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section class="dashboard-split dashboard-split--even" aria-label="Inventory and product performance">
+          <section class="panel" aria-labelledby="low-stock-products-title">
+            <div class="panel__header">
+              <div>
+                <h2 class="panel__title" id="low-stock-products-title">Low-stock Products</h2>
+                <p class="panel__subtitle">Items at or below their reorder threshold</p>
+              </div>
+              <a class="panel__link" href="#inventory">
+                Manage
                 <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
               </a>
             </div>
 
-            <div class="table-wrap" id="dashboardRecentOrdersWrap" hidden>
-              <table class="orders-table">
-                <caption class="sr-only">Most recent orders</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Order</th>
-                    <th scope="col">Customer</th>
-                    <th scope="col" class="col-product">Product</th>
-                    <th scope="col" class="col-date">Date</th>
-                    <th scope="col">Amount</th>
-                    <th scope="col">Status</th>
-                  </tr>
-                </thead>
-                <tbody id="dashboardRecentOrdersBody"></tbody>
-              </table>
+            <div class="attention-list" id="dashboardLowStockList" hidden></div>
+
+            <div class="skeleton-list" id="dashboardLowStockSkeleton" aria-hidden="true">
+              <div class="skeleton-list__item">
+                <span class="skeleton skeleton--avatar"></span>
+                <div class="skeleton-list__body">
+                  <span class="skeleton skeleton--line skeleton--w60"></span>
+                  <span class="skeleton skeleton--line skeleton--w42"></span>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+              </div>
+              <div class="skeleton-list__item">
+                <span class="skeleton skeleton--avatar"></span>
+                <div class="skeleton-list__body">
+                  <span class="skeleton skeleton--line skeleton--w54"></span>
+                  <span class="skeleton skeleton--line skeleton--w36"></span>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+              </div>
+              <div class="skeleton-list__item">
+                <span class="skeleton skeleton--avatar"></span>
+                <div class="skeleton-list__body">
+                  <span class="skeleton skeleton--line skeleton--w66"></span>
+                  <span class="skeleton skeleton--line skeleton--w44"></span>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+              </div>
+              <div class="skeleton-list__item">
+                <span class="skeleton skeleton--avatar"></span>
+                <div class="skeleton-list__body">
+                  <span class="skeleton skeleton--line skeleton--w50"></span>
+                  <span class="skeleton skeleton--line skeleton--w38"></span>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+              </div>
             </div>
 
-            <div class="dashboard-empty" id="dashboardRecentOrdersEmpty" hidden>
-              <span class="dashboard-empty__icon" aria-hidden="true">
-                <svg class="icon"><use href="#icon-cart"></use></svg>
+            <div class="dashboard-empty dashboard-empty--compact" id="dashboardLowStockEmpty" hidden>
+              <span class="dashboard-empty__icon dashboard-empty__icon--green" aria-hidden="true">
+                <svg class="icon"><use href="#icon-check-circle"></use></svg>
               </span>
-              <h3>No orders yet</h3>
-              <p>Recent orders will appear here once you create your first order.</p>
+              <h3 id="dashboardLowStockEmptyTitle">All products are healthy</h3>
+              <p id="dashboardLowStockEmptyText">No items are at or below their reorder threshold.</p>
             </div>
           </section>
 
@@ -347,22 +431,99 @@
             <div class="panel__header">
               <div>
                 <h2 class="panel__title" id="top-products-title">Top-selling Products</h2>
-                <p class="panel__subtitle">By units sold in completed orders</p>
+                <p class="panel__subtitle">By units sold across non-cancelled orders</p>
               </div>
               <span class="panel__tag" id="dashboardTopProductsTag" hidden>Top 4</span>
             </div>
 
             <div class="product-list" id="dashboardTopProductsList" hidden></div>
 
-            <div class="dashboard-empty" id="dashboardTopProductsEmpty" hidden>
+            <div class="skeleton-list" id="dashboardTopProductsSkeleton" aria-hidden="true">
+              <div class="skeleton-list__item">
+                <span class="skeleton skeleton--avatar"></span>
+                <div class="skeleton-list__body">
+                  <span class="skeleton skeleton--line skeleton--w58"></span>
+                  <span class="skeleton skeleton--line skeleton--w34"></span>
+                  <span class="skeleton skeleton--bar-line"></span>
+                </div>
+                <span class="skeleton skeleton--line skeleton--w14"></span>
+              </div>
+              <div class="skeleton-list__item">
+                <span class="skeleton skeleton--avatar"></span>
+                <div class="skeleton-list__body">
+                  <span class="skeleton skeleton--line skeleton--w50"></span>
+                  <span class="skeleton skeleton--line skeleton--w30"></span>
+                  <span class="skeleton skeleton--bar-line"></span>
+                </div>
+                <span class="skeleton skeleton--line skeleton--w14"></span>
+              </div>
+              <div class="skeleton-list__item">
+                <span class="skeleton skeleton--avatar"></span>
+                <div class="skeleton-list__body">
+                  <span class="skeleton skeleton--line skeleton--w62"></span>
+                  <span class="skeleton skeleton--line skeleton--w38"></span>
+                  <span class="skeleton skeleton--bar-line"></span>
+                </div>
+                <span class="skeleton skeleton--line skeleton--w14"></span>
+              </div>
+              <div class="skeleton-list__item">
+                <span class="skeleton skeleton--avatar"></span>
+                <div class="skeleton-list__body">
+                  <span class="skeleton skeleton--line skeleton--w46"></span>
+                  <span class="skeleton skeleton--line skeleton--w28"></span>
+                  <span class="skeleton skeleton--bar-line"></span>
+                </div>
+                <span class="skeleton skeleton--line skeleton--w14"></span>
+              </div>
+            </div>
+
+            <div class="dashboard-empty dashboard-empty--compact" id="dashboardTopProductsEmpty" hidden>
               <span class="dashboard-empty__icon dashboard-empty__icon--amber" aria-hidden="true">
                 <svg class="icon"><use href="#icon-trend-up"></use></svg>
               </span>
               <h3>No sales yet</h3>
-              <p>Top sellers will appear here after orders are marked as completed.</p>
+              <p>Top sellers will appear here after non-cancelled orders are created.</p>
             </div>
           </section>
-        </div>
+        </section>
+
+        <section class="panel dashboard-recent" aria-labelledby="recent-orders-title">
+          <div class="panel__header">
+            <div>
+              <h2 class="panel__title" id="recent-orders-title">Recent Orders</h2>
+              <p class="panel__subtitle">Latest orders from your store</p>
+            </div>
+            <a class="panel__link" href="#orders">
+              View all
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+            </a>
+          </div>
+
+          <div class="table-wrap" id="dashboardRecentOrdersWrap" hidden>
+            <table class="orders-table">
+              <caption class="sr-only">Most recent orders</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Order</th>
+                  <th scope="col">Customer</th>
+                  <th scope="col" class="col-product">Product</th>
+                  <th scope="col" class="col-date">Date</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardRecentOrdersBody"></tbody>
+            </table>
+          </div>
+
+          <div class="dashboard-empty" id="dashboardRecentOrdersEmpty" hidden>
+            <span class="dashboard-empty__icon" aria-hidden="true">
+              <svg class="icon"><use href="#icon-cart"></use></svg>
+            </span>
+            <h3>No orders yet</h3>
+            <p>Recent orders will appear here once you create your first order.</p>
+          </div>
+        </section>
 
         <footer class="dashboard-footer">
           <span>&copy; <span data-current-year>2026</span> StockFlow. Built for smarter inventory.</span>
@@ -463,6 +624,73 @@
           </div>
 
           <div class="catalog-results">
+            <div class="table-skeleton" id="productsTableSkeleton" aria-hidden="true">
+              <div class="table-skeleton__row table-skeleton__row--head">
+                <span class="skeleton skeleton--line skeleton--w30"></span>
+                <span class="skeleton skeleton--line skeleton--w18"></span>
+                <span class="skeleton skeleton--line skeleton--w18"></span>
+                <span class="skeleton skeleton--line skeleton--w22"></span>
+                <span class="skeleton skeleton--line skeleton--w22"></span>
+                <span class="skeleton skeleton--line skeleton--w18"></span>
+              </div>
+              <div class="table-skeleton__row">
+                <div class="table-skeleton__product">
+                  <span class="skeleton skeleton--avatar"></span>
+                  <div class="table-skeleton__lines">
+                    <span class="skeleton skeleton--line skeleton--w60"></span>
+                    <span class="skeleton skeleton--line skeleton--w34"></span>
+                  </div>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+                <span class="skeleton skeleton--line skeleton--w52"></span>
+                <span class="skeleton skeleton--line skeleton--w60"></span>
+                <span class="skeleton skeleton--line skeleton--w44"></span>
+                <span class="skeleton skeleton--pill skeleton--pill-sm"></span>
+              </div>
+              <div class="table-skeleton__row">
+                <div class="table-skeleton__product">
+                  <span class="skeleton skeleton--avatar"></span>
+                  <div class="table-skeleton__lines">
+                    <span class="skeleton skeleton--line skeleton--w52"></span>
+                    <span class="skeleton skeleton--line skeleton--w30"></span>
+                  </div>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+                <span class="skeleton skeleton--line skeleton--w44"></span>
+                <span class="skeleton skeleton--line skeleton--w54"></span>
+                <span class="skeleton skeleton--line skeleton--w38"></span>
+                <span class="skeleton skeleton--pill skeleton--pill-sm"></span>
+              </div>
+              <div class="table-skeleton__row">
+                <div class="table-skeleton__product">
+                  <span class="skeleton skeleton--avatar"></span>
+                  <div class="table-skeleton__lines">
+                    <span class="skeleton skeleton--line skeleton--w66"></span>
+                    <span class="skeleton skeleton--line skeleton--w38"></span>
+                  </div>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+                <span class="skeleton skeleton--line skeleton--w56"></span>
+                <span class="skeleton skeleton--line skeleton--w66"></span>
+                <span class="skeleton skeleton--line skeleton--w48"></span>
+                <span class="skeleton skeleton--pill skeleton--pill-sm"></span>
+              </div>
+              <div class="table-skeleton__row">
+                <div class="table-skeleton__product">
+                  <span class="skeleton skeleton--avatar"></span>
+                  <div class="table-skeleton__lines">
+                    <span class="skeleton skeleton--line skeleton--w46"></span>
+                    <span class="skeleton skeleton--line skeleton--w28"></span>
+                  </div>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+                <span class="skeleton skeleton--line skeleton--w40"></span>
+                <span class="skeleton skeleton--line skeleton--w50"></span>
+                <span class="skeleton skeleton--line skeleton--w36"></span>
+                <span class="skeleton skeleton--pill skeleton--pill-sm"></span>
+              </div>
+            </div>
+
             <div class="products-table-wrap" id="productsTableWrap" hidden>
               <table class="products-table" id="productsTable">
                 <caption class="sr-only">Products in your catalog</caption>
@@ -480,7 +708,7 @@
               </table>
             </div>
 
-            <div class="catalog-empty" id="catalogEmpty">
+            <div class="catalog-empty" id="catalogEmpty" hidden>
               <span class="catalog-empty__icon" aria-hidden="true">
                 <svg class="icon"><use href="#icon-products"></use></svg>
               </span>
@@ -597,6 +825,68 @@
           </div>
 
           <div class="catalog-results">
+            <div class="table-skeleton" id="inventoryTableSkeleton" aria-hidden="true">
+              <div class="table-skeleton__row table-skeleton__row--head table-skeleton__row--inventory">
+                <span class="skeleton skeleton--line skeleton--w30"></span>
+                <span class="skeleton skeleton--line skeleton--w18"></span>
+                <span class="skeleton skeleton--line skeleton--w22"></span>
+                <span class="skeleton skeleton--line skeleton--w22"></span>
+                <span class="skeleton skeleton--line skeleton--w24"></span>
+              </div>
+              <div class="table-skeleton__row table-skeleton__row--inventory">
+                <div class="table-skeleton__product">
+                  <span class="skeleton skeleton--avatar"></span>
+                  <div class="table-skeleton__lines">
+                    <span class="skeleton skeleton--line skeleton--w60"></span>
+                    <span class="skeleton skeleton--line skeleton--w34"></span>
+                  </div>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+                <span class="skeleton skeleton--line skeleton--w52"></span>
+                <span class="skeleton skeleton--pill skeleton--pill-sm"></span>
+                <span class="skeleton skeleton--line skeleton--w58"></span>
+              </div>
+              <div class="table-skeleton__row table-skeleton__row--inventory">
+                <div class="table-skeleton__product">
+                  <span class="skeleton skeleton--avatar"></span>
+                  <div class="table-skeleton__lines">
+                    <span class="skeleton skeleton--line skeleton--w52"></span>
+                    <span class="skeleton skeleton--line skeleton--w30"></span>
+                  </div>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+                <span class="skeleton skeleton--line skeleton--w44"></span>
+                <span class="skeleton skeleton--pill skeleton--pill-sm"></span>
+                <span class="skeleton skeleton--line skeleton--w50"></span>
+              </div>
+              <div class="table-skeleton__row table-skeleton__row--inventory">
+                <div class="table-skeleton__product">
+                  <span class="skeleton skeleton--avatar"></span>
+                  <div class="table-skeleton__lines">
+                    <span class="skeleton skeleton--line skeleton--w66"></span>
+                    <span class="skeleton skeleton--line skeleton--w38"></span>
+                  </div>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+                <span class="skeleton skeleton--line skeleton--w56"></span>
+                <span class="skeleton skeleton--pill skeleton--pill-sm"></span>
+                <span class="skeleton skeleton--line skeleton--w62"></span>
+              </div>
+              <div class="table-skeleton__row table-skeleton__row--inventory">
+                <div class="table-skeleton__product">
+                  <span class="skeleton skeleton--avatar"></span>
+                  <div class="table-skeleton__lines">
+                    <span class="skeleton skeleton--line skeleton--w46"></span>
+                    <span class="skeleton skeleton--line skeleton--w28"></span>
+                  </div>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+                <span class="skeleton skeleton--line skeleton--w40"></span>
+                <span class="skeleton skeleton--pill skeleton--pill-sm"></span>
+                <span class="skeleton skeleton--line skeleton--w46"></span>
+              </div>
+            </div>
+
             <div class="products-table-wrap" id="inventoryTableWrap" hidden>
               <table class="products-table inventory-table" id="inventoryTable">
                 <caption class="sr-only">Inventory stock levels for every product</caption>
@@ -613,7 +903,7 @@
               </table>
             </div>
 
-            <div class="catalog-empty" id="inventoryEmpty">
+            <div class="catalog-empty" id="inventoryEmpty" hidden>
               <span class="catalog-empty__icon" aria-hidden="true">
                 <svg class="icon"><use href="#icon-inventory"></use></svg>
               </span>
@@ -665,7 +955,7 @@
             </table>
           </div>
 
-          <div class="catalog-empty inventory-history-empty" id="stockHistoryEmpty">
+          <div class="catalog-empty inventory-history-empty" id="stockHistoryEmpty" hidden>
             <span class="catalog-empty__icon" aria-hidden="true">
               <svg class="icon"><use href="#icon-activity"></use></svg>
             </span>
@@ -759,6 +1049,66 @@
           </div>
 
           <div class="catalog-results">
+            <div class="table-skeleton" id="ordersTableSkeleton" aria-hidden="true">
+              <div class="table-skeleton__row table-skeleton__row--head table-skeleton__row--orders">
+                <span class="skeleton skeleton--line skeleton--w18"></span>
+                <span class="skeleton skeleton--line skeleton--w24"></span>
+                <span class="skeleton skeleton--line skeleton--w18"></span>
+                <span class="skeleton skeleton--line skeleton--w18"></span>
+                <span class="skeleton skeleton--line skeleton--w18"></span>
+                <span class="skeleton skeleton--line skeleton--w22"></span>
+                <span class="skeleton skeleton--line skeleton--w18"></span>
+              </div>
+              <div class="table-skeleton__row table-skeleton__row--orders">
+                <span class="skeleton skeleton--line skeleton--w54"></span>
+                <div class="table-skeleton__product">
+                  <span class="skeleton skeleton--avatar skeleton--avatar-sm"></span>
+                  <span class="skeleton skeleton--line skeleton--w60"></span>
+                </div>
+                <span class="skeleton skeleton--line skeleton--w52"></span>
+                <span class="skeleton skeleton--line skeleton--w44"></span>
+                <span class="skeleton skeleton--line skeleton--w38"></span>
+                <span class="skeleton skeleton--pill"></span>
+                <span class="skeleton skeleton--pill skeleton--pill-sm"></span>
+              </div>
+              <div class="table-skeleton__row table-skeleton__row--orders">
+                <span class="skeleton skeleton--line skeleton--w46"></span>
+                <div class="table-skeleton__product">
+                  <span class="skeleton skeleton--avatar skeleton--avatar-sm"></span>
+                  <span class="skeleton skeleton--line skeleton--w52"></span>
+                </div>
+                <span class="skeleton skeleton--line skeleton--w44"></span>
+                <span class="skeleton skeleton--line skeleton--w38"></span>
+                <span class="skeleton skeleton--line skeleton--w32"></span>
+                <span class="skeleton skeleton--pill"></span>
+                <span class="skeleton skeleton--pill skeleton--pill-sm"></span>
+              </div>
+              <div class="table-skeleton__row table-skeleton__row--orders">
+                <span class="skeleton skeleton--line skeleton--w50"></span>
+                <div class="table-skeleton__product">
+                  <span class="skeleton skeleton--avatar skeleton--avatar-sm"></span>
+                  <span class="skeleton skeleton--line skeleton--w56"></span>
+                </div>
+                <span class="skeleton skeleton--line skeleton--w48"></span>
+                <span class="skeleton skeleton--line skeleton--w40"></span>
+                <span class="skeleton skeleton--line skeleton--w34"></span>
+                <span class="skeleton skeleton--pill"></span>
+                <span class="skeleton skeleton--pill skeleton--pill-sm"></span>
+              </div>
+              <div class="table-skeleton__row table-skeleton__row--orders">
+                <span class="skeleton skeleton--line skeleton--w42"></span>
+                <div class="table-skeleton__product">
+                  <span class="skeleton skeleton--avatar skeleton--avatar-sm"></span>
+                  <span class="skeleton skeleton--line skeleton--w48"></span>
+                </div>
+                <span class="skeleton skeleton--line skeleton--w40"></span>
+                <span class="skeleton skeleton--line skeleton--w34"></span>
+                <span class="skeleton skeleton--line skeleton--w28"></span>
+                <span class="skeleton skeleton--pill"></span>
+                <span class="skeleton skeleton--pill skeleton--pill-sm"></span>
+              </div>
+            </div>
+
             <div class="products-table-wrap" id="ordersTableWrap" hidden>
               <table class="products-table orders-data-table" id="ordersTable">
                 <caption class="sr-only">Customer orders with status, totals, and actions</caption>
@@ -777,7 +1127,7 @@
               </table>
             </div>
 
-            <div class="catalog-empty" id="ordersEmpty">
+            <div class="catalog-empty" id="ordersEmpty" hidden>
               <span class="catalog-empty__icon" aria-hidden="true">
                 <svg class="icon"><use href="#icon-orders"></use></svg>
               </span>
@@ -854,9 +1204,57 @@
           </div>
 
           <div class="catalog-results">
+            <div class="activity-skeleton" id="activitySkeleton" aria-hidden="true">
+              <div class="activity-skeleton__item">
+                <span class="skeleton skeleton--avatar"></span>
+                <div class="activity-skeleton__body">
+                  <span class="skeleton skeleton--line skeleton--w70"></span>
+                  <span class="skeleton skeleton--line skeleton--w34"></span>
+                  <span class="skeleton skeleton--line skeleton--w26"></span>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+              </div>
+              <div class="activity-skeleton__item">
+                <span class="skeleton skeleton--avatar"></span>
+                <div class="activity-skeleton__body">
+                  <span class="skeleton skeleton--line skeleton--w62"></span>
+                  <span class="skeleton skeleton--line skeleton--w30"></span>
+                  <span class="skeleton skeleton--line skeleton--w22"></span>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+              </div>
+              <div class="activity-skeleton__item">
+                <span class="skeleton skeleton--avatar"></span>
+                <div class="activity-skeleton__body">
+                  <span class="skeleton skeleton--line skeleton--w66"></span>
+                  <span class="skeleton skeleton--line skeleton--w38"></span>
+                  <span class="skeleton skeleton--line skeleton--w28"></span>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+              </div>
+              <div class="activity-skeleton__item">
+                <span class="skeleton skeleton--avatar"></span>
+                <div class="activity-skeleton__body">
+                  <span class="skeleton skeleton--line skeleton--w56"></span>
+                  <span class="skeleton skeleton--line skeleton--w28"></span>
+                  <span class="skeleton skeleton--line skeleton--w20"></span>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+              </div>
+              <div class="activity-skeleton__item">
+                <span class="skeleton skeleton--avatar"></span>
+                <div class="activity-skeleton__body">
+                  <span class="skeleton skeleton--line skeleton--w64"></span>
+                  <span class="skeleton skeleton--line skeleton--w32"></span>
+                  <span class="skeleton skeleton--line skeleton--w24"></span>
+                </div>
+                <span class="skeleton skeleton--pill"></span>
+              </div>
+            </div>
+
             <ol class="activity-list" id="activityList" aria-label="Activity timeline" hidden></ol>
 
-            <div class="catalog-empty" id="activityEmpty">
+            <div class="catalog-empty" id="activityEmpty" hidden>
               <span class="catalog-empty__icon" aria-hidden="true">
                 <svg class="icon"><use href="#icon-activity"></use></svg>
               </span>
